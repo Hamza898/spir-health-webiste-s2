@@ -36,26 +36,32 @@ export const ScienceSection = () => {
               SPiR was developed by one of the best Health Coaches who also specializes in Peak Performance.
             </p>
             
-            <div className="bg-card/30 border border-border/50 rounded-xl p-6 max-w-4xl mx-auto">
+            <div className="bg-card/30 flex flex-col gap-4 lg:gap-0 sm:flex-row items-start md:items-center justify-between border border-border/50 rounded-xl p-6 pb-0 mx-auto">
+              <div className='flex flex-col items-start sm:items-end text-start sm:text-end sm:order-1'>
               <h3 className="text-lg font-bold text-electric-blue mb-4 font-rubik">The Science Behind SPiR:</h3>
-              <div className="grid md:grid-cols-2 gap-4 text-sm text-muted-foreground">
-                <div className="font-rubik">• NASA-backed habits & routines</div>
-                <div className="font-rubik">• Breathwork techniques validated by Stanford studies</div>
-                <div className="font-rubik">• Health Stats & Body Clock Interface</div>
-                <div className="font-rubik">• Gamified Streaks, Counters & Habit Trackers</div>
+               <div className="flex flex-col justify-start items-start sm:items-end gap-6 text-sm text-muted-foreground">
+                 <div className="font-rubik flex gap-2 items-center"><span className='text-xl block lg:hidden'>•</span>NASA-backed habits & routines <span className='text-xl hidden md:block'>•</span></div>
+                 <div className="font-rubik flex gap-2 items-center"><span className='text-xl block lg:hidden'>•</span>Breathwork techniques validated by Stanford studies <span className='text-xl hidden md:block'>•</span></div>
+                 <div className="font-rubik flex gap-2 items-center"><span className='text-xl block lg:hidden'>•</span>Health Stats & Body Clock Interface <span className='text-xl hidden md:block'>•</span></div>
+                 <div className="font-rubik flex gap-2 items-center"><span className='text-xl block lg:hidden'>•</span>Gamified Streaks, Counters & Habit Trackers <span className='text-xl hidden md:block'>•</span></div>
+               </div>
+              </div>
+              <div className='w-full md:w-fit flex justify-center order-last sm:order-2'>
+                <img src="/images/main.png" alt="Science illustration" className="w-4/5 h-auto object-cover" loading="lazy" />
+              </div>
+              <div className='flex flex-col justify-start items-start text-start sm:order-3'>
+              <h3 className="text-lg font-bold text-electric-blue mb-4 font-rubik">Aligned with the Experts You Trust:</h3>
+               <div className="flex flex-col justify-start items-start gap-6 text-base text-muted-foreground">
+                 <div className="font-rubik flex gap-2 items-center"><span className='text-xl'>•</span>Andrew Huberman's circadian rhythm protocols</div>
+                 <div className="font-rubik flex gap-2 items-center"><span className='text-xl'>•</span>Peter Attia's metabolic optimization frameworks</div>
+                 <div className="font-rubik flex gap-2 items-center"><span className='text-xl'>•</span>James Clear's habit stacking methodologies</div>
+               </div>
               </div>
               
-              <h3 className="text-lg font-bold text-electric-blue mb-4 mt-6 font-rubik">Aligned with the Experts You Trust:</h3>
-              <div className="grid md:grid-cols-3 gap-4 text-sm text-muted-foreground">
-                <div className="font-rubik">• Andrew Huberman's circadian rhythm protocols</div>
-                <div className="font-rubik">• Peter Attia's metabolic optimization frameworks</div>
-                <div className="font-rubik">• James Clear's habit stacking methodologies</div>
-              </div>
-              
+            </div>
               <p className="text-sm text-muted-foreground mt-4 italic font-rubik">
                 We don't just follow trends—we implement peer-reviewed strategies that work.
               </p>
-            </div>
           </div>
 
 
