@@ -73,11 +73,11 @@ export const HighPerformerOptimized = () => {
               <span className="text-gradient">Built for High-Performance Optimizers</span>
             </h2>
             <p className="text-lg text-muted-foreground max-w-3xl mx-auto font-rubik">
-              SPiR is designed for those who are:
+            SPiR is designed for regimented people that want to create repeatable high functioning routines.
             </p>
           </div>
 
-          <div className="grid md:grid-cols-2 gap-8 mb-12">
+          {/* <div className="grid md:grid-cols-2 gap-8 mb-12">
             {features.map((feature, index) => {
               const Icon = feature.icon;
               return (
@@ -94,7 +94,7 @@ export const HighPerformerOptimized = () => {
                 </div>
               );
             })}
-          </div>
+          </div> */}
 
           {/* Success Stories Carousel */}
           <div className="bg-gradient-to-r from-electric-blue/10 via-aqua/10 to-electric-blue/10 border border-electric-blue/20 rounded-xl p-8 relative">
@@ -108,7 +108,8 @@ export const HighPerformerOptimized = () => {
                     "{testimonials[currentTestimonial].quote}"
                   </blockquote>
                   <div className="text-sm text-muted-foreground mb-2">
-                    — {testimonials[currentTestimonial].author}, {testimonials[currentTestimonial].handle}
+                    — {testimonials[currentTestimonial].author}, 
+                    {/* {testimonials[currentTestimonial].handle} */}
                   </div>
                   <div className="text-xs text-electric-blue/70 italic">
                     {testimonials[currentTestimonial].motivation}

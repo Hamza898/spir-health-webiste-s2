@@ -1,4 +1,4 @@
-import { Apple, Smartphone } from 'lucide-react';
+import { Apple, AppleIcon, LucideApple, Smartphone } from 'lucide-react';
 import { SafeImage } from '@/components/ui/safe-image';
 const homeScreenImage = "/images/mobile-desktop.png";
 const glow= "/images/glow.gif"
@@ -10,7 +10,7 @@ export const Hero = () => {
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,hsl(var(--primary)/0.1),transparent_50%)]" />
       
       <div className="relative z-10">
-        <div className="container mx-auto px-4 sm:px-0 py-20 lg:py-32">
+        <div className="container mx-auto px-4 sm:px-4 py-20 lg:py-32">
           <div className="max-w-[1400px] mx-auto">
             {/* Main Hero Content */}
             <div className="grid lg:grid-cols-2 gap-16 lg:gap-24 items-center">
@@ -32,16 +32,8 @@ export const Hero = () => {
                   {/* Subheadline */}
                   <p className="text-xl lg:text-2xl text-muted-foreground leading-relaxed max-w-lg">
                     {/* Turn your wearable data into peak performance routines */}
-                    SPiR Health is the first app that uses your body clock and
-wearable data to plan your flow state,
-                  </p>
-                  <p className="text-lg font-semibold text-primary">
-                    {/* Get 40% more peak hours each week */}
-                    prevent burnout, 
-                  </p>
-                  <p className="text-lg text-muted-foreground max-w-lg">
-                    {/* Used by high performers such as athletes, entrepreneurs, and biohackers who refuse to leave performance to chance. */}
-                    and master your week like a high-performance protocol.
+                    SPiR Health is an all-in-one health tracker combined with a routine & 
+                    habit creator designed for regimented people that want to create repeatable high functioning routines.
                   </p>
                 </div>
 
@@ -50,11 +42,12 @@ wearable data to plan your flow state,
                   <div className="flex flex-col sm:flex-row gap-4">
                     {/* iOS App Store Button */}
                     <a
-                      href="/quiz"
-                      className="group relative inline-flex items-center justify-center bg-foreground text-background hover:bg-foreground/90 px-8 py-4 rounded-2xl font-semibold text-lg transition-all duration-300 shadow-lg hover:shadow-xl hover:scale-[1.02] min-h-[64px]"
+                    href=''
+                      // href="/quiz"
+                      className="group relative inline-flex gap-2 items-center justify-center bg-foreground text-background hover:bg-foreground/90 px-4 py-2 rounded-2xl font-semibold text-lg transition-all duration-300 shadow-lg hover:shadow-xl hover:scale-[1.02] min-h-[64px]"
                       aria-label="Start your SPiR journey with our quiz"
                     >
-                      <Apple className="w-6 h-6 mr-3" />
+                      <img src="/images/apple-icons.svg" alt="Apple icons" className="w-auto h-auto -translate-y-1" />
                       <div className="text-left">
                         <div className="text-sm opacity-90">Download on the</div>
                         <div className="text-lg font-bold">App Store</div>
@@ -63,14 +56,14 @@ wearable data to plan your flow state,
                     
                     {/* Google Play Store Button */}
                     <a
-                      href="/quiz"
-                      className="group relative inline-flex items-center justify-center border-2 border-border bg-background/50 backdrop-blur-sm text-foreground hover:bg-muted/50 px-8 py-4 rounded-2xl font-semibold text-lg transition-all duration-300 hover:scale-[1.02] min-h-[64px]"
+                      href=""
+                      className="group relative gap-2 min-h-full inline-flex items-center justify-center border-2 border-border bg-background/50 backdrop-blur-sm text-foreground hover:bg-muted/50 px-4 py-4 rounded-2xl font-semibold text-lg transition-all duration-300 hover:scale-[1.02]"
                       aria-label="Start your SPiR journey with our quiz"
                     >
-                      <Smartphone className="w-6 h-6 mr-3" />
-                      <div className="text-left">
+                      <img src="/images/google-play-icon.png" alt="Apple icons" className="w-auto h-auto -translate-y-1" />
+                      <div className="text-left flex flex-col">
                         <div className="text-sm opacity-70">Get it on</div>
-                        <div className="text-lg font-bold">Google Play</div>
+                        <div className="text-lg font-bold truncate">Google Play</div>
                       </div>
                     </a>
                   </div>
@@ -98,7 +91,7 @@ wearable data to plan your flow state,
                   </div>
                   <div className="flex items-center space-x-2">
                     <div className="w-2 h-2 bg-blue-500 rounded-full" />
-                    <span>Routine Enhancers</span>
+                    <span>Planned Flow State</span>
                   </div>
                   <div className="flex items-center space-x-2">
                     <div className="w-2 h-2 bg-electric-blue rounded-full" />

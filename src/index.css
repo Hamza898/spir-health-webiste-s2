@@ -190,6 +190,16 @@ All colors MUST be HSL.
     box-shadow: var(--glow-blue);
   }
 
+  /* Blur Background Button */
+  .btn-blur {
+    @apply relative bg-background/80 backdrop-blur-lg border border-electric-blue/30 text-foreground px-4 py-3 rounded-lg transition-all duration-300;
+  }
+  
+  .btn-blur:hover {
+    @apply bg-background/90 border-electric-blue/50;
+    box-shadow: var(--glow-blue);
+  }
+
   /* Scrollbar Hidden Utility */
   .scrollbar-hidden {
     scrollbar-width: none; /* Firefox */

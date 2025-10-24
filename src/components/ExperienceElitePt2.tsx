@@ -37,12 +37,12 @@ export const ExperienceElitePt2 = () => {
               <span className="text-gradient">Become Peak with SPiR</span>
             </h2>
             <div className="max-w-2xl mx-auto mb-8 space-y-4">
-              <p className="text-lg text-muted-foreground font-rubik">
-                SPiR Season 2 is coming soon with a waitlist of 2,000+ biohackers, entrepreneurs, and high performers.
+              <p className="text-lg text-muted-foreground font-rubik font-bold">
+              DOWNLOAD TODAY AND SHAPE THE FUTURE 
               </p>
-              <p className="text-lg text-muted-foreground font-rubik">
+              {/* <p className="text-lg text-muted-foreground font-rubik">
                 Download the current version to get early access and help shape the future of human optimization.
-              </p>
+              </p> */}
               <h3 className="text-xl font-bold text-foreground font-rubik">What you get immediately:</h3>
             </div>
           </div>

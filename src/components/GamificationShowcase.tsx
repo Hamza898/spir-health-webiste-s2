@@ -37,11 +37,17 @@ export const GamificationShowcase = () => {
               <span className="text-gradient">Level Up Your Life Like Your Favorite Game</span>
             </h2>
             <div className="text-lg text-muted-foreground max-w-3xl mx-auto space-y-4">
-              <p className="font-rubik">Let's face it. Living a lifestyle full of the fundamentals is boring as hell.</p>
+              {/* <p className="font-rubik">Let's face it. Living a lifestyle full of the fundamentals is boring as hell.</p>
               <p className="font-rubik">That's why 90% of average people quit within 30 days.... but you're not average</p>
-              <p className="font-rubik">Earn XP for hitting peak performance windows, unlock new biohacks as you level up.</p>
+              <p className="font-rubik">Earn XP for hitting peak performance windows, unlock new biohacks as you level up.</p> */}
               <p className="text-electric-blue font-medium font-rubik">It's like Duolingo met Oura and had a high-performing baby.</p>
             </div>
+            <div className="text-center my-6">
+            <div className="inline-flex items-center space-x-4 bg-card/30 border border-border/50 rounded-full px-6 py-3">
+              <span className="text-sm text-muted-foreground">Avg SPiR User tracks</span>
+              <span className="text-lg font-bold text-electric-blue">50 Habits/day</span>
+            </div>
+          </div>
           </div>
 
           <div className="grid md:grid-cols-2 gap-8 items-start">
@@ -100,12 +106,7 @@ export const GamificationShowcase = () => {
             </div>
           </div>
 
-          <div className="text-center mt-12">
-            <div className="inline-flex items-center space-x-4 bg-card/30 border border-border/50 rounded-full px-6 py-3">
-              <span className="text-sm text-muted-foreground">Avg SPiR User tracks</span>
-              <span className="text-lg font-bold text-electric-blue">50 Habits/day</span>
-            </div>
-          </div>
+         
         </div>
       </div>
     </section>

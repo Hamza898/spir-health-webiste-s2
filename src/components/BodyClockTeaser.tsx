@@ -2,11 +2,11 @@ import { Clock, Sun, Moon, Zap, Target, BatteryLow, Battery, BatteryFull } from 
 
 export const BodyClockTeaser = () => {
   const timeSlots = [
-    { time: '3pm', label: 'Cortisol Regulates', activity: '1hr Post Awake', icon: Sun, intensity: 20 },
-    { time: '3pm', label: 'High Focus', activity: '4hrs Post Awake', icon: Target, intensity: 100 },
-    { time: '3pm', label: 'Energy Dip', activity: '8hrs Post Awake', icon: Zap, intensity: 60 },
-    { time: '3pm', label: 'Second Peak', activity: '12hrs Post Awake', icon: Zap, intensity: 80 },
-    { time: '3pm', label: 'Wind Down', activity: '16hrs Post Awake', icon: Moon, intensity: 40 }
+    { time: '3pm', label: 'Cortisol Regulates', activity: '1hr Awake', icon: Sun, intensity: 20 },
+    { time: '3pm', label: 'High Focus', activity: '4hrs Awake', icon: Target, intensity: 100 },
+    { time: '3pm', label: 'Energy Dip', activity: '8hrs Awake', icon: Zap, intensity: 60 },
+    { time: '3pm', label: 'Second Peak', activity: '12hrs Awake', icon: Zap, intensity: 80 },
+    { time: '3pm', label: 'Wind Down', activity: '16hrs Awake', icon: Moon, intensity: 40 }
   ];
 
   return (
@@ -58,7 +58,7 @@ export const BodyClockTeaser = () => {
                       {/* Energy Level Bar - Vertical at right */}
                       <div className="absolute right-2 top-3 bottom-3 w-1 bg-secondary/50 rounded-full overflow-hidden">
                         <div
-                          className={`w-full transition-all duration-1000 rounded-full ${slot.intensity > 70 ? 'bg-electric-blue' : slot.intensity < 50 ? 'bg-muted-foreground' : 'bg-aqua'}`}
+                          className={`w-full transition-all duration-1000 rounded-full ${slot.intensity > 70 ? 'bg-green-500' : slot.intensity < 50 ? 'bg-red-500' : 'bg-orange-500'}`}
                           style={{ height: `${slot.intensity}%`, position: 'absolute', bottom: 0 }}
                         />
                       </div>
