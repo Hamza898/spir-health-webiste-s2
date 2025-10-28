@@ -34,7 +34,7 @@ export const Navigation = () => {
   const navItems = [
     {
       label: "Home",
-      href: "#home",
+      href: "/",
     },
     {
       label: "Features",
@@ -67,7 +67,7 @@ export const Navigation = () => {
 
   const handleHome = () => {
     setIsUserDropdownOpen(false);
-    navigate("/");
+    navigate("/profile");
   };
   return (
     <div className="relative">
@@ -127,10 +127,10 @@ export const Navigation = () => {
                           <span>Dashboard</span>
                         </button>
                         <button
-                          // onClick={handleHome}
+                          onClick={handleHome}
                           className="w-full px-4 py-3 text-left text-foreground hover:bg-secondary/50 transition-colors flex items-center gap-3 border-t border-border"
                         >
-                          {/* <Home className="w-4 h-4" /> */}
+                          <Home className="w-4 h-4" />
                           <span>Profile</span>
                         </button>
                         <button
