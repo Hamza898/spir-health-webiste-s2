@@ -1,7 +1,9 @@
 import { Smartphone, Zap, Clock } from 'lucide-react';
 import { AppUICarousel } from './AppUICarousel';
+import { useNavigate } from 'react-router-dom';
 
 export const AppShowcase = () => {
+  const navigate = useNavigate()
   return (
     <section className="py-20 bg-gradient-to-br from-background via-electric-blue/5 to-background">
       <div className="container mx-auto">
@@ -96,7 +98,7 @@ export const AppShowcase = () => {
                   </p>
                   <button
                     className="btn-hero text-sm"
-                    onClick={() => window.location.href = '/quiz'}
+                    onClick={() =>  navigate('/quiz')}
                   >
                     Start Your Journey
                   </button>
