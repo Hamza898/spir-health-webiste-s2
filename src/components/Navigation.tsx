@@ -1,9 +1,36 @@
-import { useState } from "react";
-import { Menu, X } from "lucide-react";
+import { useState, useEffect, useRef } from "react";
+import { Menu, User, X, LayoutDashboard, Home, LogOut } from "lucide-react";
+import { useNavigate } from "react-router-dom";
 import { SafeImage } from "@/components/ui/safe-image";
 import Timer from "./Timer";
+import { useUserStore } from "@/stores/userStore";
+
 export const Navigation = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [isUserDropdownOpen, setIsUserDropdownOpen] = useState(false);
+  const dropdownRef = useRef<HTMLDivElement>(null);
+  const navigate = useNavigate();
+  const { user, logout } = useUserStore();
+
+  // Close dropdown when clicking outside
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (
+        dropdownRef.current &&
+        !dropdownRef.current.contains(event.target as Node)
+      ) {
+        setIsUserDropdownOpen(false);
+      }
+    };
+
+    if (isUserDropdownOpen) {
+      document.addEventListener("mousedown", handleClickOutside);
+    }
+
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
+  }, [isUserDropdownOpen]);
   const navItems = [
     {
       label: "Home",
@@ -26,12 +53,28 @@ export const Navigation = () => {
       href: "#about",
     },
   ];
+
+  const handleLogout = () => {
+    logout();
+    setIsUserDropdownOpen(false);
+    navigate("/");
+  };
+
+  const handleDashboard = () => {
+    setIsUserDropdownOpen(false);
+    navigate("/dashboard");
+  };
+
+  const handleHome = () => {
+    setIsUserDropdownOpen(false);
+    navigate("/");
+  };
   return (
     <div className="relative">
       <nav className="fixed px-4 top-0 left-0 right-0 z-50 bg-background/95 backdrop-blur-lg  shadow-lg">
-      <div className="py-2 hidden md:flex items-center justify-center border-y border-electric-blue/30">
-      <Timer textAlign="center" />
-      </div>
+        <div className="py-2 hidden md:flex items-center justify-center border-y border-electric-blue/30">
+          <Timer textAlign="center" />
+        </div>
 
         <div className="w-full max-w-[1400px] mx-auto">
           <div className="flex items-center justify-between h-16 sm:h-20">
@@ -61,9 +104,53 @@ export const Navigation = () => {
 
               {/* CTA Buttons */}
               <div className="hidden lg:flex items-center space-x-3">
-                <button className="text-electric-blue hover:text-aqua transition-colors font-medium text-sm whitespace-nowrap">
-                  Sign In
-                </button>
+                {user ? (
+                  <div className="relative" ref={dropdownRef}>
+                    <div
+                      className="flex items-center gap-2 cursor-pointer"
+                      onClick={() => setIsUserDropdownOpen(!isUserDropdownOpen)}
+                    >
+                      <div className="rounded-full p-2 bg-gray-800 cursor-pointer transition-all ease-in-out hover:bg-gray-900 shadow-lg">
+                        <User className="hover:scale-110 transition-all ease-in-out" />
+                      </div>
+                      <span className="capitalize">{user.name}</span>
+                    </div>
+
+                    {/* User Dropdown Menu */}
+                    {isUserDropdownOpen && (
+                      <div className="absolute right-0 mt-2 w-48 bg-card border border-border rounded-lg shadow-lg z-50 overflow-hidden">
+                        <button
+                          onClick={handleDashboard}
+                          className="w-full px-4 py-3 text-left text-foreground hover:bg-secondary/50 transition-colors flex items-center gap-3"
+                        >
+                          <LayoutDashboard className="w-4 h-4" />
+                          <span>Dashboard</span>
+                        </button>
+                        <button
+                          // onClick={handleHome}
+                          className="w-full px-4 py-3 text-left text-foreground hover:bg-secondary/50 transition-colors flex items-center gap-3 border-t border-border"
+                        >
+                          {/* <Home className="w-4 h-4" /> */}
+                          <span>Profile</span>
+                        </button>
+                        <button
+                          onClick={handleLogout}
+                          className="w-full px-4 py-3 text-left text-red-500 hover:bg-red-500/10 transition-colors flex items-center gap-3 border-t border-border"
+                        >
+                          <LogOut className="w-4 h-4" />
+                          <span>Logout</span>
+                        </button>
+                      </div>
+                    )}
+                  </div>
+                ) : (
+                  <button
+                    onClick={() => navigate("/sign-in")}
+                    className="text-electric-blue hover:text-aqua transition-colors font-medium text-sm whitespace-nowrap"
+                  >
+                    Sign In
+                  </button>
+                )}
                 <button className="btn-hero px-4 py-2 text-sm font-medium rounded-lg hover:scale-105 transition-all duration-300 whitespace-nowrap">
                   Get Early Access
                 </button>
@@ -103,9 +190,51 @@ export const Navigation = () => {
                   </a>
                 ))}
                 <div className="border-t border-electric-blue/20 pt-4 mt-4 space-y-3">
-                  <button className="block w-full text-left text-electric-blue px-4 py-3 font-medium">
-                    Sign In
-                  </button>
+                  {user ? (
+                    <div className="space-y-2">
+                      <button
+                        onClick={() => {
+                          navigate("/dashboard");
+                          setIsMenuOpen(false);
+                        }}
+                        className="block w-full text-left text-foreground px-4 py-3 rounded-lg hover:bg-secondary/50 font-medium flex items-center gap-3"
+                      >
+                        <LayoutDashboard className="w-4 h-4" />
+                        <span>Dashboard</span>
+                      </button>
+                      <button
+                        onClick={() => {
+                          navigate("/");
+                          setIsMenuOpen(false);
+                        }}
+                        className="block w-full text-left text-foreground px-4 py-3 rounded-lg hover:bg-secondary/50 font-medium flex items-center gap-3"
+                      >
+                        <Home className="w-4 h-4" />
+                        <span>Home</span>
+                      </button>
+                      <button
+                        onClick={() => {
+                          logout();
+                          setIsMenuOpen(false);
+                          navigate("/");
+                        }}
+                        className="block w-full text-left text-red-500 px-4 py-3 rounded-lg hover:bg-red-500/10 font-medium flex items-center gap-3"
+                      >
+                        <LogOut className="w-4 h-4" />
+                        <span>Logout</span>
+                      </button>
+                    </div>
+                  ) : (
+                    <button
+                      onClick={() => {
+                        navigate("/sign-in");
+                        setIsMenuOpen(false);
+                      }}
+                      className="block w-full text-left text-electric-blue px-4 py-3 font-medium"
+                    >
+                      Sign In
+                    </button>
+                  )}
                   <button className="btn-hero w-full px-4 py-3">
                     Get Early Access
                   </button>

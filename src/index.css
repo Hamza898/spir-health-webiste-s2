@@ -245,3 +245,77 @@ All colors MUST be HSL.
   0%, 100% { filter: brightness(1); }
   50% { filter: brightness(1.1); }
 }
+
+/* Phone Input Styling */
+.phone-input-wrapper {
+  @apply w-full;
+}
+
+.phone-input-custom {
+  @apply w-full;
+}
+
+.phone-input-custom .PhoneInputInput {
+  @apply flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm md:text-lg text-foreground ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50;
+}
+
+.phone-input-custom .PhoneInputCountry {
+  @apply mr-2 border-r border-input pr-2;
+}
+
+.phone-input-custom .PhoneInputCountryIcon {
+  @apply border border-input rounded;
+}
+
+.phone-input-custom .PhoneInputCountrySelect {
+  @apply bg-black text-white;
+  background-color: black !important;
+  color: white !important;
+}
+
+.phone-input-custom .PhoneInputCountrySelectArrow {
+  @apply opacity-50 ml-1;
+}
+
+/* Dropdown menu styles */
+.phone-input-custom .PhoneInputCountrySelect option {
+  background-color: black !important;
+  color: white !important;
+}
+
+.PhoneInputCountrySelect option {
+  background-color: black !important;
+  color: white !important;
+}
+
+/* For the dropdown select element itself */
+select.PhoneInputCountrySelect {
+  background-color: black !important;
+  color: white !important;
+}
+
+select.PhoneInputCountrySelect option {
+  background-color: black !important;
+  color: white !important;
+}
+
+/* Additional dropdown menu styles for custom dropdown implementations */
+.PhoneInputCountrySelect select,
+.PhoneInputCountrySelect select:focus,
+.PhoneInputCountrySelect select:hover {
+  background-color: black !important;
+  color: white !important;
+}
+
+/* Target the dropdown menu container if it uses a custom implementation */
+.PhoneInputCountrySelectMenu,
+[class*="PhoneInputCountrySelect"] {
+  background-color: black !important;
+  color: white !important;
+}
+
+.PhoneInputCountrySelectMenu option,
+[class*="PhoneInputCountrySelect"] option {
+  background-color: black !important;
+  color: white !important;
+}

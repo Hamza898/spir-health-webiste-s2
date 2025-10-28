@@ -143,7 +143,7 @@ const CustomSpiderGraph: React.FC<CustomSpiderGraphProps> = ({ data, className =
           d={dataPath}
           fill={`url(#dataGradient-${uniqueId})`}
           stroke="#00f5ff"
-          strokeWidth="4"
+          strokeWidth="2"
           className="transition-all duration-1000 ease-in-out"
         />
         
@@ -153,7 +153,7 @@ const CustomSpiderGraph: React.FC<CustomSpiderGraphProps> = ({ data, className =
             key={index}
             cx={point.x}
             cy={point.y}
-            r="6"
+            r="3"
             fill="#00f5ff"
             stroke="#fff"
             strokeWidth="2"

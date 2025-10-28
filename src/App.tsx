@@ -8,6 +8,8 @@ import Quiz from "./pages/Quiz";
 import EmailSignup from "./pages/EmailSignup";
 import EmailSuccess from "./pages/EmailSuccess";
 import NotFound from "./pages/NotFound";
+import SignIn from "./pages/SignIn";
+import SignUp from "./pages/SignUp";
 
 const queryClient = new QueryClient();
 
@@ -20,6 +22,8 @@ const App = () => (
         <Routes>
           <Route path="/" element={<Index />} />
           <Route path="/quiz" element={<Quiz />} />
+          <Route path="/sign-in" element={<SignIn />} />
+          <Route path="/sign-up" element={<SignUp/>}/>
           <Route path="/email-signup" element={<EmailSignup />} />
           <Route path="/email-success" element={<EmailSuccess />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
