@@ -29,6 +29,8 @@ export interface SpiderGraphResults {
   fitnessLevel: number;
   nutrition: number;
   flowState: number;
+  movement:number;
+  nutritionIO:number;
 }
 
 export const QUIZ_QUESTIONS: QuizQuestion[] = [

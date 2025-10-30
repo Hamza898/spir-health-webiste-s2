@@ -94,9 +94,9 @@ function SignUp() {
         className="flex flex-col items-center w-full"
       >
         <Card className="mx-4 w-full md:w-[400px]">
-          <CardHeader className="text-xl md:text-3xl font-bold items-center flex flex-col gap-4">
+          <CardHeader className="text-xl md:text-xl items-center flex flex-col gap-8">
             <SafeImage
-              src="/lovable-uploads/21fb771b-0934-45d4-b2a1-1bc1ea36e197.png"
+              src="/images/spir-logo.png"
               alt="SPiR Logo"
               className="h-12 sm:h-14 md:h-16 w-auto object-contain"
             />

@@ -81,9 +81,9 @@ export const Navigation = () => {
             {/* Logo */}
             <div className="flex items-center">
               <SafeImage
-                src="/lovable-uploads/21fb771b-0934-45d4-b2a1-1bc1ea36e197.png"
+                src="/images/spir-logo.png"
                 alt="SPiR Logo"
-                className="h-10 sm:h-12 md:h-10 w-auto object-contain"
+                className="h-10 sm:h-12 md:h-12 w-auto object-contain"
               />
             </div>
 
