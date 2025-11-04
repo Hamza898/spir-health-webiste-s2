@@ -57,7 +57,7 @@ export const useQuiz = () => {
       .reduce((sum, r) => sum + r.answer, 0);
 
     // Calculate lead level (1-5) based on qualification scores
-    const maxQualificationScore = 35; // Max possible score for qualification (7 questions × 5 points)
+    const maxQualificationScore = 500; // Max possible score for qualification (7 questions × 5 points)
     const leadLevel = Math.min(5, Math.max(1, Math.ceil((qualificationScores / maxQualificationScore) * 5)));
 
     const totalScore = routineScores + recoveryScores + fitnessScores + nutritionScores;
