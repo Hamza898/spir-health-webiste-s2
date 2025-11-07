@@ -16,6 +16,9 @@ const getCategoryColor = (category: string) => {
     case 'fitness': return 'bg-orange-500/10 text-orange-600 border-orange-200';
     case 'nutrition': return 'bg-purple-500/10 text-purple-600 border-purple-200';
     case 'qualification': return 'bg-pink-500/10 text-pink-600 border-pink-200';
+    case 'activity': return 'bg-orange-500/10 text-orange-600 border-orange-200';
+    case 'sleep': return 'bg-green-500/10 text-green-600 border-green-200';
+    case 'bonus': return 'bg-yellow-500/10 text-yellow-600 border-yellow-200';
     default: return 'bg-gray-500/10 text-gray-600 border-gray-200';
   }
 };
@@ -23,6 +26,7 @@ const getCategoryColor = (category: string) => {
 const getCategoryName = (category: string) => {
   switch (category) {
     case 'qualification': return null; // Don't show category for qualification questions
+    case 'bonus': return null; // Don't show category for bonus questions
     default: return category.charAt(0).toUpperCase() + category.slice(1);
   }
 };

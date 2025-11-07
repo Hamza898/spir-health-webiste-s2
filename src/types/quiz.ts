@@ -1,16 +1,20 @@
 export interface QuizQuestion {
   id: string;
-  category: 'routine' | 'recovery' | 'fitness' | 'nutrition' | 'qualification';
+  questionNumber: number;
+  category: 'routine' | 'recovery' | 'fitness' | 'nutrition' | 'qualification' | 'bonus' | 'activity' | 'sleep';
   question: string;
   options: {
     label: string;
     value: number;
   }[];
+  valueToUpdate: Array<Record<string, number> | number>;
+  type?: string;
 }
 
 export interface QuizResponse {
   questionId: string;
   answer: number;
+  level: number;
 }
 
 export interface QuizResults {
@@ -27,10 +31,10 @@ export interface SpiderGraphResults {
   routineExecution: number;
   sleepQuality: number;
   fitnessLevel: number;
-  nutrition: number;
-  flowState: number;
-  movement:number;
-  nutritionIQ:number;
+  nutritionQuality: number;
+  sleepQuantity: number;
+  constantMovement: number;
+  nutritionIQ: number;
 }
 
 export const QUIZ_QUESTIONS: QuizQuestion[] = [

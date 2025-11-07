@@ -1,5 +1,5 @@
 import { useNavigate } from 'react-router-dom';
-import { QuizResults as QuizResultsType, QuizResponse } from '@/types/quiz';
+import { QuizResults as QuizResultsType, QuizResponse, SpiderGraphResults } from '@/types/quiz';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -11,6 +11,7 @@ import { useSpiderGraph } from '@/hooks/useSpiderGraph';
 interface QuizResultsProps {
   results: QuizResultsType;
   responses: QuizResponse[];
+  spiderGraphData?: SpiderGraphResults;
   onRestart: () => void;
   onDownload: () => void;
 }
@@ -25,11 +26,13 @@ const getLeadLevelInfo = (level: number) => {
   }
 };
 
-export const QuizResults = ({ results, responses, onRestart, onDownload }: QuizResultsProps) => {
+export const QuizResults = ({ results, responses, spiderGraphData: propSpiderGraphData, onRestart, onDownload }: QuizResultsProps) => {
   const navigate = useNavigate();
   const leadInfo = getLeadLevelInfo(results.leadLevel);
   const LeadIcon = leadInfo.icon;
-  const spiderGraphData = useSpiderGraph(responses);
+  // Use provided spiderGraphData or fallback to calculating it (for backward compatibility)
+  const calculatedSpiderGraphData = useSpiderGraph(responses, []);
+  const spiderGraphData = propSpiderGraphData || calculatedSpiderGraphData;
 
   const handleGetPlan = () => {
     navigate('/email-signup', { 

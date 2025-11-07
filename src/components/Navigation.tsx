@@ -91,14 +91,15 @@ export const Navigation = () => {
               {/* Desktop Navigation */}
               <div className="hidden xl:flex items-center space-x-6">
                 {navItems.map((item) => (
-                  <a
+                  <span
                     key={item.label}
-                    href={item.href}
+                    // href={item.href}
+                    onClick={()=>navigate("/")}
                     className="text-muted-foreground hover:text-electric-blue transition-all duration-300 font-medium text-sm hover:scale-105 relative group whitespace-nowrap"
                   >
                     {item.label}
                     <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-electric-blue transition-all duration-300 group-hover:w-full"></span>
-                  </a>
+                  </span>
                 ))}
               </div>
 

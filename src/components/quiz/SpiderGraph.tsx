@@ -33,12 +33,17 @@ const SpiderGraph: React.FC<SpiderGraphProps> = ({ data, className = '' }) => {
     },
     {
       dimension: 'Nutrition',
-      value: data.nutrition,
+      value: data.nutritionQuality,
       fullMark: 100,
     },
     {
-      dimension: 'Flow',
-      value: data.flowState,
+      dimension: 'Movement',
+      value: data.constantMovement,
+      fullMark: 100,
+    },
+    {
+      dimension: 'Nutrition IQ',
+      value: data.nutritionIQ,
       fullMark: 100,
     },
   ];

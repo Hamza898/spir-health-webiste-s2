@@ -18,10 +18,10 @@ const METRICS = [
   { key: 'routineExecution', label: 'EXECUTION' },
   { key: 'sleepQuality',     label: 'SLEEP' },
   { key: 'fitnessLevel',     label: 'FITNESS' },
-  { key: 'nutrition',        label: 'NUTRITION' },
-  { key: 'flowState',        label: 'FLOW' },
-  { key: 'movement',         label: 'MOVEMENT' },
-  { key: 'nutritionIO',      label: 'NUTRITION IO' },
+  { key: 'nutritionQuality', label: 'NUTRITION' },
+  { key: 'sleepQuantity',    label: 'SLEEP QUANTITY' },
+  { key: 'constantMovement', label: 'MOVEMENT' },
+  { key: 'nutritionIQ',      label: 'NUTRITION IQ' },
 ] as const;
 
 const CustomSpiderGraph: React.FC<CustomSpiderGraphProps> = ({ data, className = '' }) => {

@@ -1,54 +1,77 @@
 import { useMemo } from 'react';
-import { QuizResponse, SpiderGraphResults, QUIZ_QUESTIONS } from '@/types/quiz';
+import { QuizResponse, SpiderGraphResults, QuizQuestion } from '@/types/quiz';
+import { normalizeValue, getSpiderGraphKeyFromCategory } from '@/utils/quizUtils';
 
-export const useSpiderGraph = (responses: QuizResponse[]): SpiderGraphResults => {
+export const useSpiderGraph = (
+  responses: QuizResponse[],
+  questions: QuizQuestion[] = []
+): SpiderGraphResults => {
   return useMemo(() => {
-    const getQuestionScore = (questionId: string): number => {
-      const response = responses.find(r => r.questionId === questionId);
-      return response?.answer || 0;
+    // Initialize all metrics to 0
+    const metrics: SpiderGraphResults = {
+      routinePlanning: 0,
+      routineExecution: 0,
+      sleepQuality: 0,
+      fitnessLevel: 0,
+      nutritionQuality: 0,
+      sleepQuantity: 0,
+      constantMovement: 0,
+      nutritionIQ: 0,
     };
 
-    // ROUTINE PLANNING - 1 question (max score: 5)
-    const routinePlanningScore = getQuestionScore('routine-planning');
-    const routinePlanning = Math.round((routinePlanningScore / 5) * 100);
+    // Process each response
+    responses.forEach((response) => {
+      const question = questions.find((q) => q.id === response.questionId);
+      if (!question) return;
 
-    // ROUTINE EXECUTION - 1 question (max score: 5)
-    const routineExecutionScore = getQuestionScore('routine-execution');
-    const routineExecution = Math.round((routineExecutionScore / 5) * 100);
+      const selectedOptionIndex = response.answer;
+      const valueToUpdate = question.valueToUpdate[selectedOptionIndex];
 
-    // SLEEP QUALITY - 2 questions (sleep hours: max 5, well-rested days: max 5, total max: 10)
-    const sleepQuantityScore = getQuestionScore('sleep-quantity');
-    const sleepQualityScore = getQuestionScore('sleep-quality');
-    const sleepTotal = sleepQuantityScore + sleepQualityScore;
-    const sleepQuality = Math.round((sleepTotal / 10) * 100);
+      if (!valueToUpdate) return;
 
-    // FITNESS LEVEL - 2 questions (fitness quality: max 5, movement: max 5, total max: 10)
-    const fitnessQualityScore = getQuestionScore('fitness-quality');
-    const constantMovementScore = getQuestionScore('constant-movement');
-    const fitnessTotal = fitnessQualityScore + constantMovementScore;
-    const fitnessLevel = Math.round((fitnessTotal / 10) * 100);
+      // Handle valueToUpdate - it can be an object with keys or a number
+      if (typeof valueToUpdate === 'object' && valueToUpdate !== null) {
+        // It's an object with spider graph keys
+        Object.entries(valueToUpdate).forEach(([key, value]) => {
+          const normalizedValue = normalizeValue(Number(value));
+          // Map API key names to our internal key names
+          let mappedKey = key;
+          // Handle nutritionQuality from API (it's already nutritionQuality in our type)
+          if (key === 'nutrition' || key === 'nutritionQuality') {
+            mappedKey = 'nutritionQuality';
+          }
+          if (mappedKey in metrics) {
+            metrics[mappedKey as keyof SpiderGraphResults] += normalizedValue;
+          }
+        });
+      } else if (typeof valueToUpdate === 'number') {
+        // It's a number - need to map to a key based on category
+        const normalizedValue = normalizeValue(valueToUpdate);
+        const key = getSpiderGraphKeyFromCategory(
+          question.category,
+          question.questionNumber
+        );
+        
+        if (key && key in metrics) {
+          metrics[key] += normalizedValue;
+        }
+      }
+    });
 
-    // NUTRITION - 2 questions (quality: max 5, timing: max 5, total max: 10)
-    const nutritionQualityScore = getQuestionScore('nutrition-quality');
-    const nutritionTimingScore = getQuestionScore('nutrition-timing');
-    const nutritionTotal = nutritionQualityScore + nutritionTimingScore;
-    const nutrition = Math.round((nutritionTotal / 10) * 100);
+    // Clamp all values to 0-100 range
+    Object.keys(metrics).forEach((key) => {
+      const metricKey = key as keyof SpiderGraphResults;
+      metrics[metricKey] = Math.max(0, Math.min(100, metrics[metricKey]));
+    });
 
-    // FLOW STATE - 2 questions (frequency: max 5, importance: max 5, total max: 10)
-    const flowFrequencyScore = getQuestionScore('flow-frequency');
-    const flowImportanceScore = getQuestionScore('flow-importance');
-    const flowTotal = flowFrequencyScore + flowImportanceScore;
-    const flowState = Math.round((flowTotal / 10) * 100);
+    // Ensure minimum values of 5 for visibility
+    Object.keys(metrics).forEach((key) => {
+      const metricKey = key as keyof SpiderGraphResults;
+      if (metrics[metricKey] === 0 && responses.length > 0) {
+        metrics[metricKey] = 5; // Minimum visibility
+      }
+    });
 
-    const result = {
-      routinePlanning: Math.max(5, Math.min(100, routinePlanning || 5)),
-      routineExecution: Math.max(5, Math.min(100, routineExecution || 5)),
-      sleepQuality: Math.max(5, Math.min(100, sleepQuality || 5)),
-      fitnessLevel: Math.max(5, Math.min(100, fitnessLevel || 5)),
-      nutrition: Math.max(5, Math.min(100, nutrition || 5)),
-      flowState: Math.max(5, Math.min(100, flowState || 5)),
-    };
-    
-    return result;
-  }, [responses]);
+    return metrics;
+  }, [responses, questions]);
 };
