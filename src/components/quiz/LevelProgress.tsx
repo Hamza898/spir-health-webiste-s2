@@ -36,7 +36,7 @@ export const LevelProgress = ({
   };
 
   return (
-    <div className="space-y-3">
+    <div className="flex gap-2">
       {[1, 2, 3].map((level) => {
         const status = getLevelStatus(level);
         const progress = getProgress(level);
@@ -47,7 +47,7 @@ export const LevelProgress = ({
         return (
           <Card
             key={level}
-            className={`p-3 transition-all ${
+            className={`flex-1 p-2 transition-all ${
               isActive
                 ? 'border-primary shadow-md bg-primary/5'
                 : isCompleted
@@ -55,38 +55,40 @@ export const LevelProgress = ({
                 : 'border-border/50 opacity-60'
             }`}
           >
-            <div className="flex items-center justify-between mb-2">
-              <div className="flex items-center gap-2">
-                <span
-                  className={`text-sm font-semibold ${
-                    isActive
-                      ? 'text-primary'
-                      : isCompleted
-                      ? 'text-green-600'
-                      : 'text-muted-foreground'
-                  }`}
-                >
-                  Level {level}
+            <div className="flex flex-col gap-1">
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-1.5">
+                  <span
+                    className={`text-xs font-semibold ${
+                      isActive
+                        ? 'text-primary'
+                        : isCompleted
+                        ? 'text-green-600'
+                        : 'text-muted-foreground'
+                    }`}
+                  >
+                    Level {level}
+                  </span>
+                  {isCompleted && (
+                    <span className="text-xs text-green-600 font-medium">✓</span>
+                  )}
+                  {isLocked && (
+                    <span className="text-xs text-muted-foreground">🔒</span>
+                  )}
+                </div>
+                <span className="text-xs text-muted-foreground">
+                  {level === 1 && `${level1Progress}/${level1Total}`}
+                  {level === 2 && `${level2Progress}/${level2Total}`}
+                  {level === 3 && `${level3Progress}/${level3Total}`}
                 </span>
-                {isCompleted && (
-                  <span className="text-xs text-green-600 font-medium">✓ Completed</span>
-                )}
-                {isLocked && (
-                  <span className="text-xs text-muted-foreground">Locked</span>
-                )}
               </div>
-              <span className="text-xs text-muted-foreground">
-                {level === 1 && `${level1Progress}/${level1Total}`}
-                {level === 2 && `${level2Progress}/${level2Total}`}
-                {level === 3 && `${level3Progress}/${level3Total}`}
-              </span>
+              <Progress
+                value={isLocked ? 0 : progress}
+                className={`h-1.5 ${
+                  isCompleted ? 'bg-green-500/20' : isActive ? 'bg-primary/20' : ''
+                }`}
+              />
             </div>
-            <Progress
-              value={isLocked ? 0 : progress}
-              className={`h-2 ${
-                isCompleted ? 'bg-green-500/20' : isActive ? 'bg-primary/20' : ''
-              }`}
-            />
           </Card>
         );
       })}

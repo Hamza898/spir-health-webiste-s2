@@ -117,8 +117,8 @@ const Quiz = () => {
   return (
     <div className="min-h-screen bg-background">
       {/* Header with level progress */}
-      <div className="sticky top-0 bg-background/95 backdrop-blur-sm border-b border-border/50 p-4 z-10">
-        <div className="flex items-center justify-between mb-3">
+      <div className="sticky top-0 bg-background/95 backdrop-blur-sm border-b border-border/50 p-3 z-10">
+        <div className="flex items-center justify-between mb-2">
           <div className="flex items-center gap-3">
             {currentQuestionIndex > 0 || currentLevel > 1 ? (
               <Button
