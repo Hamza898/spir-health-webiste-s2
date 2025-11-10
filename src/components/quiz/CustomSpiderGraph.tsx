@@ -14,14 +14,14 @@ const toPct = (v: unknown) => {
 };
 
 const METRICS = [
-  { key: 'routinePlanning',  label: 'PLANNING' },
-  { key: 'routineExecution', label: 'EXECUTION' },
-  { key: 'sleepQuality',     label: 'SLEEP' },
-  { key: 'fitnessLevel',     label: 'FITNESS' },
-  { key: 'nutritionQuality', label: 'NUTRITION' },
-  { key: 'sleepQuantity',    label: 'SLEEP QUANTITY' },
-  { key: 'constantMovement', label: 'MOVEMENT' },
-  { key: 'nutritionIQ',      label: 'NUTRITION IQ' },
+  { key: 'routinePlanning',  label: 'PLANNING' },       // Top
+  { key: 'routineExecution', label: 'EXECUTION' },      // Top-right
+  { key: 'sleepQuantity',    label: 'SLEEP' },          // Far right
+  { key: 'sleepQuality',     label: 'RECOVERY' },       // Bottom-right
+  { key: 'constantMovement', label: 'MOVEMENT' },       // Bottom
+  { key: 'fitnessLevel',     label: 'FITNESS' },        // Bottom-left
+  { key: 'nutritionQuality', label: 'NUTRITION' },      // Far left
+  { key: 'nutritionIQ',      label: 'FOOD IQ' },        // Top-left
 ] as const;
 
 const CustomSpiderGraph: React.FC<CustomSpiderGraphProps> = ({ data, className = '' }) => {
