@@ -48,8 +48,8 @@ export const Navigation = () => {
       href: "#how-it-works",
     },
     {
-      label: "Feature Articals",
-      href: "/feature-articals",
+      label: "Feature Articles",
+      href: "/feature-articles",
     },  
     {
       label: "Community",
