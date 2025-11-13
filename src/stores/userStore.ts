@@ -2,13 +2,132 @@ import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 
 export interface User {
-  id: string;
+  id?: string;
+  _id?: string;
   name: string;
   username: string;
   email: string;
   phoneNumber?: string;
+  phone?: string;
   createdAt?: string;
   xp?: number;
+  // Additional fields from API
+  country?: string;
+  birthday?: string;
+  isVerified?: boolean;
+  utcOffset?: string;
+  currStreak?: number;
+  longestStreak?: number;
+  lockedInCount?: number;
+  lockedInStreak?: number;
+  longestLockinStreak?: number;
+  loadoutBuildCount?: number;
+  loadoutBuildStreak?: number;
+  appOpened?: number;
+  peakMode?: string;
+  rewardClaimed?: boolean;
+  isSubscribed?: boolean;
+  isSubscribedMax?: boolean;
+  isSubscribedPro?: boolean;
+  playmodeXp?: number;
+  lockinStreakData?: {
+    lockinStreak?: number;
+    longestLockinStreak?: number;
+  };
+  loadoutTemplateStreak?: {
+    completed?: number;
+    template?: string;
+    timestamp?: string;
+  };
+  tallyAchievements?: {
+    sleep?: any[];
+    hydration?: any[];
+    morning?: any[];
+    midday?: any[];
+    unwind?: any[];
+    lockins?: any[];
+    loadout?: any[];
+  };
+  achievements?: {
+    sleepStreak?: {
+      tallies?: any[];
+      streaks?: {
+        [key: string]: {
+          x?: number;
+          title?: string;
+          total?: number;
+          xp?: number;
+          data?: any[];
+        };
+      };
+    };
+    hydrationStreak?: {
+      tallies?: any[];
+      streaks?: {
+        [key: string]: {
+          x?: number;
+          title?: string;
+          total?: number;
+          xp?: number;
+          data?: any[];
+        };
+      };
+    };
+    morningStreak?: {
+      tallies?: any[];
+      streaks?: {
+        [key: string]: {
+          x?: number;
+          title?: string;
+          total?: number;
+          xp?: number;
+          data?: any[];
+        };
+      };
+    };
+  };
+  streakAchievements?: {
+    loadout?: {
+      [key: string]: {
+        x?: number;
+        id?: number;
+        title?: string;
+        requiredDays?: number;
+        xp?: number;
+        data?: any[];
+      };
+    };
+    hydration?: {
+      [key: string]: {
+        x?: number;
+        id?: number;
+        title?: string;
+        requiredDays?: number;
+        xp?: number;
+        valueToCheck?: string;
+        data?: any[];
+      };
+    };
+    sleep?: {
+      [key: string]: {
+        x?: number;
+        id?: number;
+        title?: string;
+        requiredDays?: number;
+        xp?: number;
+        valueToCheck?: string;
+        data?: any[];
+      };
+    };
+  };
+  habitCompletionStats?: any[];
+  savedLoadoutTemplates?: any[];
+  lastLogin?: string;
+  idealSleepTime?: number;
+  lastTalliesCheck?: any;
+  maxClickCount?: number;
+  proClickCount?: number;
+  [key: string]: any; // Allow additional fields
 }
 
 export interface SignUpData {
@@ -232,19 +351,21 @@ export const useUserStore = create<UserState>()(
             
             if (userData && userId) {
               // Dispatch/update user state with new data from API
-              // Map _id to id for consistency (MongoDB uses _id, but we use id in our store)
+              // Include all user fields from API response
               set({
                 user: {
-                  // Include all user fields from API response first
                   ...userData,
                   // Map _id to id for consistency (set id after spread to ensure it's always set)
                   id: userId,
+                  _id: userData._id || userId,
                   name: userData.name || userData.username || '',
                   username: userData.username || userData.name || '',
                   email: userData.email || '',
                   phoneNumber: userData.phoneNumber || userData.phone,
+                  phone: userData.phone || userData.phoneNumber,
                   createdAt: userData.createdAt,
-                  xp: userData.xp || 0, // Ensure XP is included
+                  xp: userData.xp || 0,
+                  playmodeXp: userData.playmodeXp || 0,
                 },
                 isAuthenticated: true,
                 error: null, // Clear any previous errors

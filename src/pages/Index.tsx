@@ -33,7 +33,7 @@ const Index = () => {
         <GamificationShowcase />
         <ScienceSection />
         <ExperienceElitePt2 />
-        <FounderSection />
+        {/* <FounderSection /> */}
         <Community />
         <Footer />
         <FloatingQuizButton />
