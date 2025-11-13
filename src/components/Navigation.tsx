@@ -106,7 +106,7 @@ export const Navigation = () => {
                     key={item.label}
                     // href={item.href}
                     onClick={()=>navigate(item.href)}
-                    className="text-muted-foreground hover:text-electric-blue transition-all duration-300 font-medium text-sm hover:scale-105 relative group whitespace-nowrap"
+                    className="text-muted-foreground hover:text-electric-blue cursor-pointer transition-all duration-300 font-medium text-sm hover:scale-105 relative group whitespace-nowrap"
                   >
                     {item.label}
                     <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-electric-blue transition-all duration-300 group-hover:w-full"></span>
