@@ -24,10 +24,10 @@ function SignIn() {
   const navigate = useNavigate();
   const { login, isLoading, error, isAuthenticated, clearError } = useUserStore();
 
-  // Navigate to home if already authenticated
+  // Navigate to dashboard if already authenticated
   useEffect(() => {
     if (isAuthenticated) {
-      navigate("/");
+      navigate("/dashboard");
     }
   }, [isAuthenticated, navigate]);
 
@@ -56,7 +56,7 @@ function SignIn() {
     try {
       await login(form.email, form.password);
       // Navigate on success (handled by useEffect as well, but this is immediate)
-      navigate("/");
+      navigate("/dashboard");
     } catch (err) {
       // Error is handled by the store
       console.error("Login error:", err);

@@ -216,11 +216,11 @@ function Dashboard() {
               <span className="text-5xl font-bold text-primary">{user?.xp || 0}</span>
               <span className="text-lg text-muted-foreground">XP</span>
             </div>
-            {user?.playmodeXp && user.playmodeXp > 0 && (
+            {/* {user?.playmodeXp && user.playmodeXp > 0 && (
               <div className="mt-2 text-sm text-muted-foreground">
                 Play Mode XP: {user.playmodeXp}
               </div>
-            )}
+            )} */}
           </CardContent>
         </Card>
 
@@ -501,7 +501,7 @@ function Dashboard() {
           </Card>
 
           {/* Rewards Card */}
-          <Card>
+          {/* <Card>
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <Gift className="w-5 h-5 text-pink-500" />
@@ -517,7 +517,7 @@ function Dashboard() {
                 </Badge>
               </div>
             </CardContent>
-          </Card>
+          </Card> */}
 
           {/* Habit Stats Card */}
           {user?.habitCompletionStats && user.habitCompletionStats.length > 0 && (
