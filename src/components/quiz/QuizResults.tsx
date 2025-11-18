@@ -7,6 +7,7 @@ import { Progress } from '@/components/ui/progress';
 import { Trophy, Star, Target, Activity, Mail } from 'lucide-react';
 import CustomSpiderGraph from './CustomSpiderGraph';
 import { useSpiderGraph } from '@/hooks/useSpiderGraph';
+import { useUserStore } from '@/stores/userStore';
 
 interface QuizResultsProps {
   results: QuizResultsType;
@@ -33,11 +34,15 @@ export const QuizResults = ({ results, responses, spiderGraphData: propSpiderGra
   // Use provided spiderGraphData or fallback to calculating it (for backward compatibility)
   const calculatedSpiderGraphData = useSpiderGraph(responses, []);
   const spiderGraphData = propSpiderGraphData || calculatedSpiderGraphData;
+  const {user} = useUserStore()
 
   const handleGetPlan = () => {
-    navigate('/email-signup', { 
-      state: { results, responses } 
-    });
+    if(!user){
+      console.log("User not found")
+      navigate('/email-signup', { 
+        state: { results, responses, spiderGraphData } 
+      });
+    }
   };
 
   return (

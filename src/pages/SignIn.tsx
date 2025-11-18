@@ -1,74 +1,25 @@
-import React, { useState, useEffect } from "react";
+import React, { useEffect } from "react";
 import { Card, CardContent, CardHeader } from "../components/ui/card";
-import { Label } from "../components/ui/label";
-import { Input } from "../components/ui/input";
-import { ArrowLeft, Eye } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import { Button } from "../components/ui/button";
 import { useNavigate } from "react-router-dom";
 import { SafeImage } from "@/components/ui/safe-image";
 import { useUserStore } from "@/stores/userStore";
-
-type Form = {
-  email: string;
-  password: string;
-};
+import { LoginForm } from "@/components/auth/LoginForm";
 
 function SignIn() {
-  const [hidden, sethidden] = useState<boolean>(true);
-  const [localError, setLocalError] = useState("");
-  const [form, setForm] = useState<Form>({
-    email: "",
-    password: "",
-  });
-  
   const navigate = useNavigate();
-  const { login, isLoading, error, isAuthenticated, clearError } = useUserStore();
+  const { isAuthenticated } = useUserStore();
 
-  // Navigate to dashboard if already authenticated
   useEffect(() => {
     if (isAuthenticated) {
       navigate("/dashboard");
     }
   }, [isAuthenticated, navigate]);
 
-  // Clear error when component mounts or email/password changes
-  useEffect(() => {
-    clearError();
-    setLocalError("");
-  }, [form.email, form.password, clearError]);
-
-  const handleOnSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setLocalError("");
-    clearError();
-
-    // Basic validation
-    if (!form.email || !form.password) {
-      setLocalError("Please fill in all fields");
-      return;
-    }
-
-    // if (form.password.length < 6) {
-    //   setLocalError("Password must be at least 6 characters");
-    //   return;
-    // }
-
-    try {
-      await login(form.email, form.password);
-      // Navigate on success (handled by useEffect as well, but this is immediate)
-      navigate("/dashboard");
-    } catch (err) {
-      // Error is handled by the store
-      console.error("Login error:", err);
-    }
-  };
-
-  const displayError = error || localError;
-
-  //   console.log("form", form, "hidden", hidden)
   return (
     <div className="flex flex-col items-center justify-center h-screen w-screen bg-gradient-to-br from-background via-electric-blue/5 to-background">
-      <form onSubmit={handleOnSubmit} className="flex flex-col items-center">
+      <div className="flex flex-col items-center">
         <Card className="mx-4 w-full md:w-[400px]">
           <CardHeader className="text-xl md:text-xl items-center flex flex-col gap-8">
             <SafeImage
@@ -79,49 +30,10 @@ function SignIn() {
             Sign in
           </CardHeader>
           <CardContent className="flex flex-col gap-4">
-            <div className="flex flex-col gap-1">
-              <Label className="text-sm md:text-lg">Email</Label>
-              <Input
-                onChange={(e) =>
-                  setForm((prev) => ({ ...prev, email: e.target.value }))
-                }
-                value={form.email}
-                placeholder="Enter your email..."
-                type="email"
-                className="text-sm md:text-lg"
-                required
-              />
-            </div>
-            <div className="flex flex-col gap-1">
-              <Label className="text-sm md:text-lg">Password</Label>
-              <div className="relative w-full">
-                <Input
-                  value={form.password}
-                  onChange={(e) =>
-                    setForm((prev) => ({ ...prev, password: e.target.value }))
-                  }
-                  type={hidden ? "password" : "text"}
-                  placeholder="Enter your password..."
-                  className="w-full text-sm md:text-lg pr-10" // add right padding for icon
-                />
-                <Eye
-                  onClick={() => sethidden((prev) => !prev)}
-                  size={16}
-                  className="absolute right-4 top-1/2 -translate-y-1/2 hover:text-gray-300 text-gray-500 cursor-pointer"
-                />
-              </div>
-            </div>
-            {displayError && (
-              <div className="text-sm text-red-500 mt-1">{displayError}</div>
-            )}
-            <Button type="submit" disabled={isLoading}>
-              {isLoading ? "Signing in..." : "Sign in"}
-            </Button>
-            <div className="flex justify-between items-center">
-                <span className="hover:text-electric-blue transition-all ease-in-out cursor-pointer hover:underline underline-offset-3">forgot password?</span>
-                {/* <Button className="hover:text-electric-blue bg-transp">Sign up</Button> */}
-                <button className="hover:text-electric-blue transition-all ease-in-out" onClick={()=>navigate('/sign-up')}>Sign up</button>
-            </div>
+            <LoginForm
+              onSignUpClick={() => navigate("/sign-up")}
+              showForgotPasswordLink
+            />
           </CardContent>
         </Card>
         <div className="w-full md:w-[400px] flex justify-end mt-4 px-4 md:px-0">
@@ -136,7 +48,7 @@ function SignIn() {
             Back to Home
           </Button>
         </div>
-      </form>
+      </div>
     </div>
   );
 }

@@ -134,7 +134,8 @@ export interface SignUpData {
   name: string;
   username: string;
   email: string;
-  phoneNumber?: string;
+  phone: string;
+  country: string;
   password: string;
 }
 
@@ -210,7 +211,6 @@ export const useUserStore = create<UserState>()(
 
       signup: async (data: SignUpData) => {
         set({ isLoading: true, error: null });
-        
         try {
           const apiUrl = import.meta.env.VITE_BACKEND_URL || import.meta.env.VITE_API_URL;
           
