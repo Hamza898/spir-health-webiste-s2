@@ -1,18 +1,23 @@
 import { useNavigate } from 'react-router-dom';
-import { QuizResults as QuizResultsType, QuizResponse, SpiderGraphResults } from '@/types/quiz';
+import { useState } from 'react';
+import { QuizResults as QuizResultsType, QuizResponse, SpiderGraphResults, QuizQuestion } from '@/types/quiz';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Progress } from '@/components/ui/progress';
-import { Trophy, Star, Target, Activity, Mail } from 'lucide-react';
+import { Trophy, Star, Target, Activity, Mail, Loader2 } from 'lucide-react';
 import CustomSpiderGraph from './CustomSpiderGraph';
 import { useSpiderGraph } from '@/hooks/useSpiderGraph';
 import { useUserStore } from '@/stores/userStore';
+import api from '@/services/service.api';
+import { formatSurveyResponses } from '@/utils/quizUtils';
 
 interface QuizResultsProps {
   results: QuizResultsType;
   responses: QuizResponse[];
   spiderGraphData?: SpiderGraphResults;
+  rawSpiderGraphData?: SpiderGraphResults;
+  questions?: QuizQuestion[];
   onRestart: () => void;
   onDownload: () => void;
 }
@@ -27,21 +32,73 @@ const getLeadLevelInfo = (level: number) => {
   }
 };
 
-export const QuizResults = ({ results, responses, spiderGraphData: propSpiderGraphData, onRestart, onDownload }: QuizResultsProps) => {
+export const QuizResults = ({
+  results,
+  responses,
+  spiderGraphData: propSpiderGraphData,
+  rawSpiderGraphData,
+  questions = [],
+  onRestart,
+  onDownload,
+}: QuizResultsProps) => {
   const navigate = useNavigate();
   const leadInfo = getLeadLevelInfo(results.leadLevel);
   const LeadIcon = leadInfo.icon;
   // Use provided spiderGraphData or fallback to calculating it (for backward compatibility)
-  const calculatedSpiderGraphData = useSpiderGraph(responses, []);
+  const { metrics: calculatedSpiderGraphData, rawMetrics: calculatedRawGraphData } = useSpiderGraph(responses, questions);
   const spiderGraphData = propSpiderGraphData || calculatedSpiderGraphData;
-  const {user} = useUserStore()
+  const effectiveRawGraph = rawSpiderGraphData || calculatedRawGraphData;
+  const { user } = useUserStore();
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
 
-  const handleGetPlan = () => {
-    if(!user){
-      console.log("User not found")
-      navigate('/email-signup', { 
-        state: { results, responses, spiderGraphData } 
+  const handleGetPlan = async () => {
+    if (!user) {
+      navigate('/email-signup', {
+        state: {
+          results,
+          responses,
+          spiderGraphData,
+          rawSpiderGraphData: effectiveRawGraph,
+          questions,
+        },
       });
+      return;
+    }
+
+    if (isSubmitting) return;
+
+    try {
+      setSubmitError(null);
+      setIsSubmitting(true);
+
+      const token = localStorage.getItem('token')?.trim();
+      const surveyPayload = formatSurveyResponses(responses, questions);
+
+      await api.submitSurvey({
+        survey: surveyPayload,
+        graphData: effectiveRawGraph,
+        chatBotAnswers: [],
+        isComplete: true,
+        token,
+      });
+
+      navigate('/email-signup', {
+        state: {
+          results,
+          responses,
+          spiderGraphData,
+          rawSpiderGraphData: effectiveRawGraph,
+          questions,
+        },
+      });
+    } catch (error) {
+      console.error('Error submitting personalized plan request:', error);
+      setSubmitError(
+        error instanceof Error ? error.message : 'Failed to submit plan request.'
+      );
+    } finally {
+      setIsSubmitting(false);
     }
   };
 
@@ -124,13 +181,28 @@ export const QuizResults = ({ results, responses, spiderGraphData: propSpiderGra
 
         {/* Actions */}
         <div className="space-y-3">
-          <Button 
-            onClick={handleGetPlan} 
-            className="w-full h-12 text-base font-medium"
-          >
-            <Mail className="w-4 h-4 mr-2" />
-            Get My Custom SPiR Plan
-          </Button>
+          <div className="space-y-2">
+            {submitError && (
+              <p className="text-sm text-red-500 text-center">{submitError}</p>
+            )}
+            <Button 
+              onClick={handleGetPlan} 
+              className="w-full h-12 text-base font-medium"
+              disabled={isSubmitting}
+            >
+              {isSubmitting ? (
+                <>
+                  <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                  Sending...
+                </>
+              ) : (
+                <>
+                  <Mail className="w-4 h-4 mr-2" />
+                  Get My Custom SPiR Plan
+                </>
+              )}
+            </Button>
+          </div>
           <Button 
             variant="ghost" 
             onClick={onRestart} 

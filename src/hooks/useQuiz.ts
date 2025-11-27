@@ -63,7 +63,7 @@ export const useQuiz = (questions: QuizQuestion[] = []) => {
     }).length;
   }, [responses, questions]);
 
-  const spiderGraphData = useSpiderGraph(responses, questions);
+  const { metrics: spiderGraphMetrics, rawMetrics: rawSpiderMetrics } = useSpiderGraph(responses, questions);
 
   const answerQuestion = useCallback((answer: number) => {
     if (!currentQuestion) return;
@@ -121,27 +121,27 @@ export const useQuiz = (questions: QuizQuestion[] = []) => {
   const calculateResults = useCallback((): QuizResults => {
     // Derive composite metrics from the spider graph data
     const routineOptimization = Math.round(
-      (spiderGraphData.routinePlanning + spiderGraphData.routineExecution) / 2
+      (spiderGraphMetrics.routinePlanning + spiderGraphMetrics.routineExecution) / 2
     );
     const recoveryQuality = Math.round(
-      (spiderGraphData.sleepQuantity + spiderGraphData.sleepQuality) / 2
+      (spiderGraphMetrics.sleepQuantity + spiderGraphMetrics.sleepQuality) / 2
     );
     const fitnessLevel = Math.round(
-      (spiderGraphData.constantMovement + spiderGraphData.fitnessLevel) / 2
+      (spiderGraphMetrics.constantMovement + spiderGraphMetrics.fitnessLevel) / 2
     );
     const nutritionQuality = Math.round(
-      (spiderGraphData.nutritionQuality + spiderGraphData.nutritionIQ) / 2
+      (spiderGraphMetrics.nutritionQuality + spiderGraphMetrics.nutritionIQ) / 2
     );
 
     const spiderSum =
-      spiderGraphData.routinePlanning +
-      spiderGraphData.routineExecution +
-      spiderGraphData.sleepQuantity +
-      spiderGraphData.sleepQuality +
-      spiderGraphData.constantMovement +
-      spiderGraphData.fitnessLevel +
-      spiderGraphData.nutritionQuality +
-      spiderGraphData.nutritionIQ;
+      spiderGraphMetrics.routinePlanning +
+      spiderGraphMetrics.routineExecution +
+      spiderGraphMetrics.sleepQuantity +
+      spiderGraphMetrics.sleepQuality +
+      spiderGraphMetrics.constantMovement +
+      spiderGraphMetrics.fitnessLevel +
+      spiderGraphMetrics.nutritionQuality +
+      spiderGraphMetrics.nutritionIQ;
 
     const normalizedSum = Math.min(spiderSum, 600);
     const totalScore = Math.round((normalizedSum / 600) * 100);
@@ -155,7 +155,7 @@ export const useQuiz = (questions: QuizQuestion[] = []) => {
       leadLevel,
       totalScore,
     };
-  }, [spiderGraphData]);
+  }, [spiderGraphMetrics]);
 
   const reset = useCallback(() => {
     setCurrentLevel(1);
@@ -187,6 +187,7 @@ export const useQuiz = (questions: QuizQuestion[] = []) => {
     level1Progress,
     level2Progress,
     level3Progress,
-    spiderGraphData,
+    spiderGraphData: spiderGraphMetrics,
+    rawSpiderGraphData: rawSpiderMetrics,
   };
 };

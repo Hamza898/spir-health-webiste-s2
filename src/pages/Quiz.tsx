@@ -39,6 +39,7 @@ const Quiz = () => {
     level2Progress,
     level3Progress,
     spiderGraphData,
+    rawSpiderGraphData,
   } = useQuiz(quizQuestions);
 
   const handleClose = () => {
@@ -99,6 +100,8 @@ const Quiz = () => {
           results={results}
           responses={responses}
           spiderGraphData={spiderGraphData}
+          rawSpiderGraphData={rawSpiderGraphData}
+          questions={quizQuestions}
           onRestart={handleRestart}
           onDownload={handleDownload}
         />

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -9,7 +9,7 @@ import { Label } from "@/components/ui/label";
 import { Card } from "@/components/ui/card";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Mail, User, Loader2 } from "lucide-react";
-import { QuizResults, QuizResponse, SpiderGraphResults } from "@/types/quiz";
+import { QuizResults, QuizResponse, SpiderGraphResults, QuizQuestion } from "@/types/quiz";
 import { generateCustomLoadoutImage } from "@/lib/custom-loadout-generator";
 import { useUserStore } from "@/stores/userStore";
 import { LoginForm } from "@/components/auth/LoginForm";
@@ -18,6 +18,8 @@ import { toast } from "@/components/ui/use-toast";
 import { ToastAction } from "@/components/ui/toast";
 import CustomSpiderGraph from "@/components/quiz/CustomSpiderGraph";
 import { useSpiderGraph } from "@/hooks/useSpiderGraph";
+import api from "@/services/service.api";
+import { formatSurveyResponses } from "@/utils/quizUtils";
 
 const emailSchema = z.object({
   name: z
@@ -45,12 +47,15 @@ const EmailSignup = () => {
       results?: QuizResults;
       responses?: QuizResponse[];
       spiderGraphData?: SpiderGraphResults;
+    rawSpiderGraphData?: SpiderGraphResults;
+    questions?: QuizQuestion[];
     }) || {};
-  console.log("location state", locationState);
   const {
     results,
     responses,
     spiderGraphData: providedSpiderGraphData,
+    rawSpiderGraphData: providedRawGraphData,
+    questions = [],
   } = locationState;
   const {
     register,
@@ -64,6 +69,15 @@ const EmailSignup = () => {
 
   const agreedToPrivacy = watch("agreedToPrivacy");
 
+  useEffect(() => {
+    if (user?.name) {
+      setValue("name", user.name);
+    }
+    if (user?.email) {
+      setValue("email", user.email);
+    }
+  }, [user?.name, user?.email, setValue]);
+
   // Redirect if no quiz data
   if (!results || !responses) {
     navigate("/quiz");
@@ -72,8 +86,12 @@ const EmailSignup = () => {
 
   const backendUrl =
     import.meta.env.VITE_BACKEND_URL || "https://spir-web-backend.onrender.com";
-  const calculatedSpiderGraphData = useSpiderGraph(responses ?? [], []);
+  const { metrics: calculatedSpiderGraphData, rawMetrics: calculatedRawGraphData } = useSpiderGraph(
+    responses ?? [],
+    questions
+  );
   const spiderGraphData = providedSpiderGraphData || calculatedSpiderGraphData;
+  const rawGraphData = providedRawGraphData || calculatedRawGraphData;
 
   const verifyAccountStatus = async () => {
     const token = localStorage.getItem("token");
@@ -144,27 +162,6 @@ const EmailSignup = () => {
     }
   };
 
-  const submitResultsMock = async (data: EmailFormData) => {
-    const token = localStorage.getItem("token");
-    const response = await fetch(`${backendUrl}/api/mock/submit-quiz-results`, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        ...(token ? { Authorization: `Bearer ${token}` } : {}),
-      },
-      body: JSON.stringify({
-        name: data.name,
-        email: data.email,
-        results,
-        responses,
-      }),
-    });
-
-    if (!response.ok) {
-      throw new Error("Failed to submit quiz results");
-    }
-  };
-
   const onSubmit = async (data: EmailFormData) => {
     setIsSubmitting(true);
 
@@ -198,7 +195,17 @@ const EmailSignup = () => {
         return;
       }
 
-      await submitResultsMock(data);
+      const token = localStorage.getItem("token")?.trim();
+
+      const surveyPayload = formatSurveyResponses(responses, questions);
+
+      await api.submitSurvey({
+        survey: surveyPayload,
+        graphData: rawGraphData,
+        chatBotAnswers: [],
+        isComplete: true,
+        token,
+      });
 
       const customLoadoutImage = await generateCustomLoadoutImage(
         data.name,
@@ -348,7 +355,7 @@ const EmailSignup = () => {
         <Card className="p-6 mx-auto max-w-lg">
           <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
             {/* Name Field */}
-            {/* <div className="space-y-2">
+            <div className="space-y-2">
               <Label htmlFor="name" className="flex items-center gap-2">
                 <User className="w-4 h-4" />
                 Your Name
@@ -362,10 +369,10 @@ const EmailSignup = () => {
               {errors.name && (
                 <p className="text-red-500 text-sm">{errors.name.message}</p>
               )}
-            </div> */}
+            </div>
 
             {/* Email Field */}
-            {/* <div className="space-y-2">
+            <div className="space-y-2">
               <Label htmlFor="email" className="flex items-center gap-2">
                 <Mail className="w-4 h-4" />
                 Email Address
@@ -380,7 +387,7 @@ const EmailSignup = () => {
               {errors.email && (
                 <p className="text-red-500 text-sm">{errors.email.message}</p>
               )}
-            </div> */}
+            </div>
 
             {/* Privacy Agreement */}
             <div className="flex items-start space-x-2">

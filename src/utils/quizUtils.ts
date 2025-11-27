@@ -1,4 +1,4 @@
-import { QuizQuestion, SpiderGraphResults } from '@/types/quiz';
+import { QuizQuestion, QuizResponse, SpiderGraphResults } from '@/types/quiz';
 import { QuizData as ApiResponse } from '@/services/service.api';
 
 // Convert API response to QuizQuestion format
@@ -162,5 +162,34 @@ export const getSpiderGraphKeyFromCategory = (
   }
 
   return null;
+};
+
+export const formatSurveyResponses = (
+  responses: QuizResponse[],
+  questions: QuizQuestion[]
+) => {
+  const survey = {
+    level1: [] as Array<{ questionNumber: number; answer: string }>,
+    level2: [] as Array<{ questionNumber: number; answer: string }>,
+    level3: [] as Array<{ questionNumber: number; answer: string }>,
+  };
+
+  responses.forEach((response) => {
+    const question = questions.find((q) => q.id === response.questionId);
+    const levelMatch = question?.id.match(/^level(\d+)-/);
+    const levelNumber = levelMatch ? Number(levelMatch[1]) : response.level;
+    const levelKey = `level${levelNumber}` as 'level1' | 'level2' | 'level3';
+
+    const option =
+      question?.options.find((opt) => opt.value === response.answer) ||
+      question?.options[response.answer];
+
+    survey[levelKey].push({
+      questionNumber: question?.questionNumber ?? response.level,
+      answer: option?.label ?? String(response.answer),
+    });
+  });
+
+  return survey;
 };
 

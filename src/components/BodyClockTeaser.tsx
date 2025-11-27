@@ -2,11 +2,11 @@ import { Clock, Sun, Moon, Zap, Target, BatteryLow, Battery, BatteryFull } from 
 
 export const BodyClockTeaser = () => {
   const timeSlots = [
-    { time: '3pm', label: 'Cortisol Regulates', activity: '1hr Awake', icon: Sun, intensity: 20 },
-    { time: '3pm', label: 'High Focus', activity: '4hrs Awake', icon: Target, intensity: 100 },
-    { time: '3pm', label: 'Energy Dip', activity: '8hrs Awake', icon: Zap, intensity: 60 },
-    { time: '3pm', label: 'Second Peak', activity: '12hrs Awake', icon: Zap, intensity: 80 },
-    { time: '3pm', label: 'Wind Down', activity: '16hrs Awake', icon: Moon, intensity: 40 }
+    { time: '6am', label: 'Cortisol Regulates', activity: '1hr Awake', icon: Sun, intensity: 20 },
+    { time: '9am', label: 'High Focus', activity: '4hrs Awake', icon: Target, intensity: 100 },
+    { time: '1pm', label: 'Energy Dip', activity: '8hrs Awake', icon: Zap, intensity: 60 },
+    { time: '5pm', label: 'Second Peak', activity: '12hrs Awake', icon: Zap, intensity: 80 },
+    { time: '9pm', label: 'Wind Down', activity: '16hrs Awake', icon: Moon, intensity: 40 }
   ];
 
   return (
@@ -35,7 +35,7 @@ export const BodyClockTeaser = () => {
               {timeSlots.map((slot, index) => {
                 const Icon = slot.icon;
                 return (
-                  <div key={slot.time} className="relative">
+                  <div key={`${slot.time}-${index}`} className="relative">
                     <div className={`relative flex items-center justify-center pr-12 bg-card/50 border border-border/50 rounded-lg p-3 min-h-[140px] text-center transition-all duration-300 hover:border-electric-blue/50 ${slot.intensity > 70 ? 'bg-electric-blue/5' : slot.intensity < 50 ? 'bg-muted/20' : 'bg-card/30'}`}>
                       <div>
                       <div className="flex items-center justify-center mb-2">

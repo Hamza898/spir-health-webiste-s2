@@ -1,4 +1,5 @@
 import axios, { AxiosError, AxiosInstance } from 'axios';
+import { SpiderGraphResults } from '@/types/quiz';
 
 // Types for Quiz API responses
 export type LevelData = Array<{
@@ -15,6 +16,18 @@ export type QuizData = {
   level2: LevelData;
   level3: LevelData;
 };
+
+export interface SurveySubmissionPayload {
+  survey: {
+    level1: Array<{ questionNumber: number; answer: string }>;
+    level2: Array<{ questionNumber: number; answer: string }>;
+    level3: Array<{ questionNumber: number; answer: string }>;
+  };
+  graphData: SpiderGraphResults;
+  chatBotAnswers: Array<{ question: string; answer: string }>;
+  isComplete: boolean;
+  token?: string | null;
+}
 
 // Type guard to check if data is QuizData
 const isQuizData = (data: unknown): data is QuizData => {
@@ -98,6 +111,25 @@ export const api = {
           : 'Could not fetch quiz data from server: Unknown error occurred'
       );
     }
+  },
+
+  submitSurvey: async (payload: SurveySubmissionPayload): Promise<void> => {
+    if (!payload.token) {
+      throw new Error('Authentication required to submit survey.');
+    }
+
+    const headers: Record<string, string> = {
+      'Content-Type': 'application/json',
+    };
+
+    headers['Authorization'] = `Bearer ${payload.token}`;
+
+    await apiInstance.post('/api/web/web-survey/submit', {
+      survey: payload.survey,
+      graphData: payload.graphData,
+      chatBotAnswers: payload.chatBotAnswers,
+      isComplete: payload.isComplete,
+    }, { headers });
   },
 
   /**
