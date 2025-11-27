@@ -2,7 +2,6 @@ import { Navigation } from "@/components/Navigation";
 import { Hero } from "@/components/Hero";
 import { ExperienceEliteTraining } from "@/components/ExperienceEliteTraining";
 import { AppShowcase } from "@/components/AppShowcase";
-import { HowItWorks } from "@/components/HowItWorks";
 import { IntegrationsStrip } from "@/components/IntegrationsStrip";
 import { BodyClockTeaser } from "@/components/BodyClockTeaser";
 import { GamificationShowcase } from "@/components/GamificationShowcase";
@@ -27,7 +26,6 @@ const Index = () => {
         <ExperienceEliteTraining />
         <AppShowcase />
         <HighPerformerOptimized />
-        <HowItWorks />
         <IntegrationsStrip />
         <BodyClockTeaser />
         <GamificationShowcase />

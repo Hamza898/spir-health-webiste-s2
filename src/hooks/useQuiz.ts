@@ -119,49 +119,43 @@ export const useQuiz = (questions: QuizQuestion[] = []) => {
   }, []);
 
   const calculateResults = useCallback((): QuizResults => {
-    // Calculate category scores from all responses
-    const routineScores = responses
-      .filter(r => {
-        const q = questions.find(q => q.id === r.questionId);
-        return q?.category === 'routine';
-      })
-      .reduce((sum, r) => sum + r.answer, 0);
+    // Derive composite metrics from the spider graph data
+    const routineOptimization = Math.round(
+      (spiderGraphData.routinePlanning + spiderGraphData.routineExecution) / 2
+    );
+    const recoveryQuality = Math.round(
+      (spiderGraphData.sleepQuantity + spiderGraphData.sleepQuality) / 2
+    );
+    const fitnessLevel = Math.round(
+      (spiderGraphData.constantMovement + spiderGraphData.fitnessLevel) / 2
+    );
+    const nutritionQuality = Math.round(
+      (spiderGraphData.nutritionQuality + spiderGraphData.nutritionIQ) / 2
+    );
 
-    const recoveryScores = responses
-      .filter(r => {
-        const q = questions.find(q => q.id === r.questionId);
-        return q?.category === 'recovery' || q?.category === 'sleep';
-      })
-      .reduce((sum, r) => sum + r.answer, 0);
+    const spiderSum =
+      spiderGraphData.routinePlanning +
+      spiderGraphData.routineExecution +
+      spiderGraphData.sleepQuantity +
+      spiderGraphData.sleepQuality +
+      spiderGraphData.constantMovement +
+      spiderGraphData.fitnessLevel +
+      spiderGraphData.nutritionQuality +
+      spiderGraphData.nutritionIQ;
 
-    const fitnessScores = responses
-      .filter(r => {
-        const q = questions.find(q => q.id === r.questionId);
-        return q?.category === 'fitness' || q?.category === 'activity';
-      })
-      .reduce((sum, r) => sum + r.answer, 0);
-
-    const nutritionScores = responses
-      .filter(r => {
-        const q = questions.find(q => q.id === r.questionId);
-        return q?.category === 'nutrition';
-      })
-      .reduce((sum, r) => sum + r.answer, 0);
-
-    // Calculate lead level based on total score
-    const totalScore = routineScores + recoveryScores + fitnessScores + nutritionScores;
-    const maxPossibleScore = questions.length * 5; // Assuming max 5 points per question
-    const leadLevel = Math.min(5, Math.max(1, Math.ceil((totalScore / maxPossibleScore) * 5)));
+    const normalizedSum = Math.min(spiderSum, 600);
+    const totalScore = Math.round((normalizedSum / 600) * 100);
+    const leadLevel = Math.min(5, Math.max(1, Math.ceil(totalScore / 20)));
 
     return {
-      routine: Math.round((routineScores / (level1Questions.length * 5)) * 100),
-      recovery: Math.round((recoveryScores / (level1Questions.length * 5)) * 100),
-      fitness: Math.round((fitnessScores / (level1Questions.length * 5)) * 100),
-      nutrition: Math.round((nutritionScores / (level1Questions.length * 5)) * 100),
+      routine: routineOptimization,
+      recovery: recoveryQuality,
+      fitness: fitnessLevel,
+      nutrition: nutritionQuality,
       leadLevel,
       totalScore,
     };
-  }, [responses, questions, level1Questions.length]);
+  }, [spiderGraphData]);
 
   const reset = useCallback(() => {
     setCurrentLevel(1);

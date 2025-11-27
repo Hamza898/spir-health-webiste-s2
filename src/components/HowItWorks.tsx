@@ -1,5 +1,8 @@
 import { Clock, Zap, Award, ArrowRight, Target, Star, Medal } from 'lucide-react';
 import { XPBar } from './XPBar';
+import { motion } from 'framer-motion';
+import { fadeInUp, staggerContainer, staggerItem, scrollReveal, hoverScale, tapScale } from '@/lib/animations';
+import { useScrollReveal } from '@/hooks/useScrollReveal';
 
 const steps = [
   {
@@ -41,15 +44,33 @@ export const HowItWorks = () => {
       <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-neon-green/10 rounded-full blur-3xl animate-float" style={{ animationDelay: '2s' }} />
 
       <div className="relative max-w-[1400px] mx-auto ">
-        <div className="text-center mb-16">
-          <h2 className="text-3xl lg:text-4xl font-bold mb-6 font-rubik">
-            <span className="text-white">How</span>{' '}
-            <span className="text-gradient">SPiR Works</span>
-          </h2>
-          <p className="text-lg text-muted-foreground max-w-3xl mx-auto font-rubik">
+        <motion.div 
+          className="text-center mb-16"
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.3 }}
+          transition={{ duration: 0.6 }}
+        >
+          <motion.h2 
+            className="text-3xl lg:text-4xl font-bold mb-6 font-rubik"
+            variants={staggerContainer}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+          >
+            <motion.span className="text-white" variants={staggerItem}>How</motion.span>{' '}
+            <motion.span className="text-gradient" variants={staggerItem}>SPiR Works</motion.span>
+          </motion.h2>
+          <motion.p 
+            className="text-lg text-muted-foreground max-w-3xl mx-auto font-rubik"
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.2, duration: 0.5 }}
+          >
             Four simple steps to transform your routine into a consistently elite, gamified experience
-          </p>
-        </div>
+          </motion.p>
+        </motion.div>
 
         <div className="space-y-20">
           {steps.map((step, index) => {
@@ -57,34 +78,71 @@ export const HowItWorks = () => {
             const isEven = index % 2 === 0;
             
             return (
-              <div
+              <motion.div
                 key={step.title}
                 className={`grid lg:grid-cols-2 gap-12 items-center ${isEven ? '' : 'lg:grid-flow-col-dense'}`}
+                initial={{ opacity: 0, y: 50 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.3 }}
+                transition={{ duration: 0.6, delay: index * 0.1 }}
               >
                 {/* Content */}
-                <div className={`space-y-6 ${isEven ? '' : 'lg:col-start-2'}`}>
-                  <div className="flex items-center space-x-4">
-                    <div className="w-16 h-16 rounded-xl bg-gradient-to-r from-electric-blue to-aqua flex items-center justify-center glow-blue">
+                <motion.div 
+                  className={`space-y-6 ${isEven ? '' : 'lg:col-start-2'}`}
+                  variants={staggerContainer}
+                  initial="hidden"
+                  whileInView="visible"
+                  viewport={{ once: true }}
+                >
+                  <motion.div 
+                    className="flex items-center space-x-4"
+                    variants={staggerItem}
+                  >
+                    <motion.div 
+                      className="w-16 h-16 rounded-xl bg-gradient-to-r from-electric-blue to-aqua flex items-center justify-center glow-blue"
+                      whileHover={{ scale: 1.1, rotate: 5 }}
+                      transition={{ duration: 0.2 }}
+                    >
                       <Icon className="w-8 h-8 text-charcoal" />
-                    </div>
+                    </motion.div>
                     <div>
                       <div className="text-2xl font-bold text-gradient font-rubik">{step.title}</div>
                       <div className="text-base text-muted-foreground font-rubik">{step.subtitle}</div>
                     </div>
-                  </div>
+                  </motion.div>
                   
-                  <p className="text-base text-muted-foreground leading-relaxed font-rubik">
+                  <motion.p 
+                    className="text-base text-muted-foreground leading-relaxed font-rubik"
+                    variants={staggerItem}
+                  >
                     {step.description}
-                  </p>
+                  </motion.p>
 
-                  <div className="flex items-center text-electric-blue font-medium group cursor-pointer">
+                  <motion.div 
+                    className="flex items-center text-electric-blue font-medium cursor-pointer"
+                    variants={staggerItem}
+                    whileHover={{ x: 4 }}
+                    whileTap={tapScale}
+                  >
                     <span>Learn more about this step</span>
-                    <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
-                  </div>
-                </div>
+                    <motion.div
+                      animate={{ x: [0, 4, 0] }}
+                      transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
+                    >
+                      <ArrowRight className="w-4 h-4 ml-2" />
+                    </motion.div>
+                  </motion.div>
+                </motion.div>
 
                 {/* Visual */}
-                <div className={`${isEven ? '' : 'lg:col-start-1'} animate-fade-in`} style={{ animationDelay: `${index * 0.2}s` }}>
+                <motion.div 
+                  className={`${isEven ? '' : 'lg:col-start-1'}`}
+                  initial={{ opacity: 0, scale: 0.9 }}
+                  whileInView={{ opacity: 1, scale: 1 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.5, delay: index * 0.15 }}
+                  whileHover={{ scale: 1.02 }}
+                >
                   {step.visual === 'hours' && (
                     <div className="bg-card/80 backdrop-blur-sm border border-electric-blue/20 rounded-2xl p-8 space-y-6">
                       <div className="text-center mb-6">
@@ -209,32 +267,47 @@ export const HowItWorks = () => {
                       </div>
                     </div>
                   )}
-                </div>
-              </div>
+                </motion.div>
+              </motion.div>
             );
           })}
         </div>
 
         {/* Result Section */}
-        <div className="text-center mt-20 space-y-8">
-          <div className="bg-card/50 border border-electric-blue/20 rounded-xl p-8 max-w-2xl mx-auto">
+        <motion.div 
+          className="text-center mt-20 space-y-8"
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.3 }}
+          transition={{ duration: 0.6 }}
+        >
+          <motion.div 
+            className="bg-card/50 border border-electric-blue/20 rounded-xl p-8 max-w-2xl mx-auto"
+            whileHover={{ scale: 1.02, y: -4 }}
+            transition={{ duration: 0.2 }}
+          >
             <h3 className="text-2xl font-bold text-gradient mb-4 font-rubik">
               The Result
             </h3>
             <p className="text-lg text-muted-foreground font-rubik">
               Within 2 weeks, you'll notice more consistent energy, better focus timing, and sustainable high performance without the crash.
             </p>
-          </div>
+          </motion.div>
           
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <button 
+          <motion.div 
+            className="flex flex-col sm:flex-row gap-4 justify-center"
+            whileHover={{ scale: 1.05 }}
+          >
+            <motion.button 
               className="btn-hero group flex items-center justify-center min-h-[48px] sm:min-h-[52px] text-base sm:text-lg font-semibold bg-transparent border-2 border-primary text-primary hover:bg-primary hover:text-background font-rubik"
               onClick={() => window.location.href = '/quiz'}
+              whileHover={hoverScale}
+              whileTap={tapScale}
             >
               Order Customized Routine
-            </button>
-          </div>
-        </div>
+            </motion.button>
+          </motion.div>
+        </motion.div>
       </div>
     </section>
   );

@@ -1,4 +1,4 @@
-import { QuizQuestion, QuizData as ApiQuizData } from '@/types/quiz';
+import { QuizQuestion, SpiderGraphResults } from '@/types/quiz';
 import { QuizData as ApiResponse } from '@/services/service.api';
 
 // Convert API response to QuizQuestion format
@@ -110,12 +110,32 @@ export const getQuestionsForLevel = (questions: QuizQuestion[], level: number): 
   });
 };
 
-// Normalize value - divide by 3 if > 100
-export const normalizeValue = (value: number): number => {
-  if (value > 100) {
-    return value / 3;
-  }
-  return value;
+// Custom scaling rules for spider graph metrics
+const DEFAULT_API_MAX = 300;
+
+const METRIC_MAX_VALUES: Partial<Record<keyof SpiderGraphResults, number>> = {
+  constantMovement: 300,
+  sleepQuantity: 300,
+  sleepQuality: 300,
+  routinePlanning: 300,
+  routineExecution: 300,
+  nutritionQuality: 300,
+  nutritionIQ: 300,
+  fitnessLevel: 300,
+};
+
+// Normalize value to 0-100 range while respecting metric-specific scales
+export const normalizeValue = (
+  value: number,
+  key?: keyof SpiderGraphResults
+): number => {
+  if (!Number.isFinite(value)) return 0;
+
+  const base = key && METRIC_MAX_VALUES[key] ? METRIC_MAX_VALUES[key]! : DEFAULT_API_MAX;
+  if (base <= 0) return 0;
+
+  const scaled = (value / base) * 100;
+  return Math.max(0, Math.min(100, scaled));
 };
 
 // Map category to spider graph key (fallback if valueToUpdate doesn't have keys)

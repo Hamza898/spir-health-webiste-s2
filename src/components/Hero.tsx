@@ -1,5 +1,7 @@
 import { Apple, AppleIcon, LucideApple, Smartphone } from "lucide-react";
 import { SafeImage } from "@/components/ui/safe-image";
+import { motion } from "framer-motion";
+import { fadeInUp, staggerContainer, staggerItem, hoverScale, tapScale, slideInRight } from "@/lib/animations";
 const homeScreenImage = "/images/mobile-desktop.png";
 const glow = "/images/glow.gif";
 
@@ -15,39 +17,68 @@ export const Hero = () => {
             {/* Main Hero Content */}
             <div className="grid lg:grid-cols-2 gap-16 lg:gap-24 items-center">
               {/* Left Content */}
-              <div className="space-y-12">
-                <div className="space-y-8 font-rubik">
+              <motion.div 
+                className="space-y-12"
+                variants={staggerContainer}
+                initial="hidden"
+                animate="visible"
+              >
+                <motion.div className="space-y-8 font-rubik" variants={staggerContainer}>
                   {/* Headline */}
-                  <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold leading-[1.1] tracking-tight">
-                    <span className="block text-foreground">
+                  <motion.h1 
+                    className="text-5xl md:text-6xl lg:text-7xl font-bold leading-[1.1] tracking-tight"
+                    variants={staggerContainer}
+                  >
+                    <motion.span 
+                      className="block text-foreground"
+                      variants={staggerItem}
+                    >
                       What If You Had More Control
-                    </span>
-                    <span className="block bg-gradient-to-r from-primary via-primary to-electric-blue bg-clip-text text-transparent">
+                    </motion.span>
+                    <motion.span 
+                      className="block bg-gradient-to-r from-primary via-primary to-electric-blue bg-clip-text text-transparent"
+                      variants={staggerItem}
+                    >
                       Over Your Best
-                    </span>
-                    <span className="block bg-gradient-to-r from-primary via-primary to-electric-blue bg-clip-text text-transparent">
+                    </motion.span>
+                    <motion.span 
+                      className="block bg-gradient-to-r from-primary via-primary to-electric-blue bg-clip-text text-transparent"
+                      variants={staggerItem}
+                    >
                       Hours?
-                    </span>
-                  </h1>
+                    </motion.span>
+                  </motion.h1>
 
                   {/* Subheadline */}
-                  <p className="text-xl lg:text-2xl text-muted-foreground leading-relaxed max-w-lg">
+                  <motion.p 
+                    className="text-xl lg:text-2xl text-muted-foreground leading-relaxed max-w-lg"
+                    variants={staggerItem}
+                  >
                     {/* Turn your wearable data into peak performance routines */}
                     SPiR Health is an all-in-one health tracker combined with a
                     routine & habit creator designed for regimented people that
                     want to create repeatable high functioning routines.
-                  </p>
-                </div>
+                  </motion.p>
+                </motion.div>
 
                 {/* Download Buttons & QR Code */}
-                <div className="flex flex-col lg:flex-row gap-6 items-start">
-                  <div className="flex flex-col sm:flex-row gap-4">
+                <motion.div 
+                  className="flex flex-col lg:flex-row gap-6 items-start"
+                  variants={staggerItem}
+                >
+                  <motion.div 
+                    className="flex flex-col sm:flex-row gap-4"
+                    variants={staggerContainer}
+                  >
                     {/* iOS App Store Button */}
-                    <a
+                    <motion.a
                       href=""
                       // href="/quiz"
-                      className="group relative inline-flex gap-2 items-center justify-center bg-foreground text-background hover:bg-foreground/90 px-4 py-2 rounded-2xl font-semibold text-lg transition-all duration-300 shadow-lg hover:shadow-xl hover:scale-[1.02] min-h-[64px]"
+                      className="group relative inline-flex gap-2 items-center justify-center bg-foreground text-background hover:bg-foreground/90 px-4 py-2 rounded-2xl font-semibold text-lg shadow-lg min-h-[64px]"
                       aria-label="Start your SPiR journey with our quiz"
+                      whileHover={hoverScale}
+                      whileTap={tapScale}
+                      variants={staggerItem}
                     >
                       <img
                         src="/images/apple-icons.svg"
@@ -60,13 +91,16 @@ export const Hero = () => {
                         </div>
                         <div className="text-lg font-bold">App Store</div>
                       </div>
-                    </a>
+                    </motion.a>
 
                     {/* Google Play Store Button */}
-                    <a
+                    <motion.a
                       href=""
-                      className="group relative gap-2 min-h-full inline-flex items-center justify-center border-2 border-border bg-background/50 backdrop-blur-sm text-foreground hover:bg-muted/50 px-4 py-4 rounded-2xl font-semibold text-lg transition-all duration-300 hover:scale-[1.02]"
+                      className="group relative gap-2 min-h-full inline-flex items-center justify-center border-2 border-border bg-background/50 backdrop-blur-sm text-foreground hover:bg-muted/50 px-4 py-4 rounded-2xl font-semibold text-lg"
                       aria-label="Start your SPiR journey with our quiz"
+                      whileHover={hoverScale}
+                      whileTap={tapScale}
+                      variants={staggerItem}
                     >
                       <img
                         src="/images/google-play-icon.png"
@@ -79,11 +113,16 @@ export const Hero = () => {
                           Google Play
                         </div>
                       </div>
-                    </a>
-                  </div>
+                    </motion.a>
+                  </motion.div>
 
                   {/* QR Code for 7-day trial (Desktop only) */}
-                  <div className="hidden lg:flex flex-col items-center bg-card/50 backdrop-blur-sm border border-border/50 rounded-xl p-4 max-w-[140px]">
+                  <motion.div 
+                    className="hidden lg:flex flex-col items-center bg-card/50 backdrop-blur-sm border border-border/50 rounded-xl p-4 max-w-[140px]"
+                    variants={staggerItem}
+                    whileHover={{ scale: 1.05, y: -4 }}
+                    transition={{ duration: 0.2 }}
+                  >
                     <div className="w-20 h-20 bg-foreground rounded-lg mb-2 flex items-center justify-center shadow-[0_0_9px_rgba(255,255,255,0.4)]">
                       <img
                         src="/spir-qr.svg"
@@ -96,40 +135,80 @@ export const Hero = () => {
                       <br />
                       Prescriptive Routines
                     </p>
-                  </div>
-                </div>
+                  </motion.div>
+                </motion.div>
 
                 {/* Trust indicators */}
-                <div className="flex flex-wrap items-center gap-4 text-sm text-muted-foreground">
-                  <div className="flex items-center space-x-2">
-                    <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse" />
-                    <span>Prescriptive Routines</span>
-                  </div>
-                  <div className="flex items-center space-x-2">
-                    <div className="w-2 h-2 bg-blue-500 rounded-full" />
-                    <span>Planned Flow State</span>
-                  </div>
-                  <div className="flex items-center space-x-2">
-                    <div className="w-2 h-2 bg-electric-blue rounded-full" />
-                    <span>Gamified Consistency</span>
-                  </div>
-                </div>
-              </div>
+                <motion.div 
+                  className="flex flex-wrap items-center gap-4 text-sm text-muted-foreground"
+                  variants={staggerItem}
+                >
+                  {[
+                    { color: "bg-green-500", text: "Prescriptive Routines" },
+                    { color: "bg-blue-500", text: "Planned Flow State" },
+                    { color: "bg-electric-blue", text: "Gamified Consistency" }
+                  ].map((item, index) => (
+                    <motion.div 
+                      key={item.text}
+                      className="flex items-center space-x-2"
+                      variants={staggerItem}
+                      initial={{ opacity: 0, x: -10 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{ delay: 0.8 + index * 0.1 }}
+                    >
+                      <div className={`w-2 h-2 ${item.color} rounded-full ${index === 0 ? 'animate-pulse' : ''}`} />
+                      <span>{item.text}</span>
+                    </motion.div>
+                  ))}
+                </motion.div>
+              </motion.div>
 
               {/* Right Content - App Mockup */}
-              <div className="relative flex justify-center lg:justify-end lg:flex-1">
+              <motion.div 
+                className="relative flex justify-center lg:justify-end lg:flex-1"
+                variants={slideInRight}
+                initial="hidden"
+                animate="visible"
+              >
                 {/* Background Integration Elements - Reduced intensity */}
                 <div className="absolute inset-0 -z-10">
                   {/* Primary gradient orb - reduced opacity */}
-                  <div className="absolute top-1/4 right-1/4 w-72 h-72 bg-gradient-to-br from-primary/15 via-primary/8 to-transparent rounded-full blur-3xl animate-pulse" />
+                  <motion.div 
+                    className="absolute top-1/4 right-1/4 w-72 h-72 bg-gradient-to-br from-primary/15 via-primary/8 to-transparent rounded-full blur-3xl"
+                    animate={{ 
+                      scale: [1, 1.1, 1],
+                      opacity: [0.6, 0.8, 0.6]
+                    }}
+                    transition={{ 
+                      duration: 4,
+                      repeat: Infinity,
+                      ease: "easeInOut"
+                    }}
+                  />
                   {/* Secondary accent orb - reduced opacity */}
-                  <div className="absolute bottom-1/3 left-1/3 w-56 h-56 bg-gradient-to-tl from-electric-blue/12 via-electric-blue/6 to-transparent rounded-full blur-2xl" />
+                  <motion.div 
+                    className="absolute bottom-1/3 left-1/3 w-56 h-56 bg-gradient-to-tl from-electric-blue/12 via-electric-blue/6 to-transparent rounded-full blur-2xl"
+                    animate={{ 
+                      scale: [1, 1.15, 1],
+                      opacity: [0.5, 0.7, 0.5]
+                    }}
+                    transition={{ 
+                      duration: 5,
+                      repeat: Infinity,
+                      ease: "easeInOut",
+                      delay: 1
+                    }}
+                  />
                   {/* Connecting gradient - more subtle */}
                   <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-gradient-radial from-primary/5 via-background/3 to-transparent rounded-full" />
                 </div>
 
                 {/* Phone Mockup Container */}
-                <div className="relative z-10 transform lg:rotate-2 hover:rotate-0 transition-all duration-700 ease-out hover:scale-110">
+                <motion.div 
+                  className="relative z-10 transform lg:rotate-2"
+                  whileHover={{ rotate: 0, scale: 1.1 }}
+                  transition={{ duration: 0.5, ease: "easeOut" }}
+                >
                   {/* Integrated shadow that blends with background */}
                   <div className="absolute -bottom-8 left-1/2 -translate-x-1/2 w-4/5 h-16 bg-gradient-to-r from-transparent via-primary/20 to-transparent rounded-full blur-xl" />
 
@@ -161,12 +240,12 @@ export const Hero = () => {
                     {/* Reflection effect */}
                     <div className="absolute -bottom-2 left-1/2 -translate-x-1/2 w-3/4 h-8 bg-gradient-to-b from-primary/10 to-transparent rounded-full blur-sm" />
                   </div>
-                </div>
+                </motion.div>
 
                 {/* Additional ambient lighting */}
                 <div className="absolute top-0 right-0 w-32 h-32 bg-gradient-to-bl from-electric-blue/20 to-transparent rounded-full blur-2xl" />
                 <div className="absolute bottom-0 left-0 w-24 h-24 bg-gradient-to-tr from-primary/15 to-transparent rounded-full blur-xl" />
-              </div>
+              </motion.div>
             </div>
           </div>
         </div>
@@ -179,30 +258,35 @@ export const Hero = () => {
               <p className="text-sm text-muted-foreground uppercase tracking-wider font-medium">
                 Performance metrics that matter
               </p>
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-2xl mx-auto">
-                <div className="bg-card/50 border border-border/50 rounded-lg p-4 text-center">
-                  <div className="text-lg font-bold text-electric-blue">
-                    Habit
+              <motion.div 
+                className="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-2xl mx-auto"
+                variants={staggerContainer}
+                initial="hidden"
+                whileInView="visible"
+                viewport={{ once: true, amount: 0.3 }}
+              >
+                {[
+                  { title: "Habit", subtitle: "Consistency", color: "text-electric-blue" },
+                  { title: "Sleep", subtitle: "Quality", color: "text-burnt-orange" },
+                  { title: "Flow", subtitle: "States", color: "text-aqua" },
+                  { title: "XP", subtitle: "Progress", color: "text-neon-green" }
+                ].map((item, index) => (
+                  <motion.div
+                    key={item.title}
+                    className="bg-card/50 border border-border/50 rounded-lg p-4 text-center"
+                    variants={staggerItem}
+                    whileHover={{ scale: 1.05, y: -4 }}
+                    transition={{ duration: 0.2 }}
+                  >
+                    <div className={`text-lg font-bold ${item.color}`}>
+                      {item.title}
                   </div>
                   <div className="text-xs text-muted-foreground">
-                    Consistency
+                      {item.subtitle}
                   </div>
-                </div>
-                <div className="bg-card/50 border border-border/50 rounded-lg p-4 text-center">
-                  <div className="text-lg font-bold text-burnt-orange">
-                    Sleep
-                  </div>
-                  <div className="text-xs text-muted-foreground">Quality</div>
-                </div>
-                <div className="bg-card/50 border border-border/50 rounded-lg p-4 text-center">
-                  <div className="text-lg font-bold text-aqua">Flow</div>
-                  <div className="text-xs text-muted-foreground">States</div>
-                </div>
-                <div className="bg-card/50 border border-border/50 rounded-lg p-4 text-center">
-                  <div className="text-lg font-bold text-neon-green">XP</div>
-                  <div className="text-xs text-muted-foreground">Progress</div>
-                </div>
-              </div>
+                  </motion.div>
+                ))}
+              </motion.div>
             </div>
           </div>
         </div>

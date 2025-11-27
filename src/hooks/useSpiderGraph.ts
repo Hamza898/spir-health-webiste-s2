@@ -33,26 +33,21 @@ export const useSpiderGraph = (
       if (typeof valueToUpdate === 'object' && valueToUpdate !== null) {
         // It's an object with spider graph keys
         Object.entries(valueToUpdate).forEach(([key, value]) => {
-          const normalizedValue = normalizeValue(Number(value));
-          // Map API key names to our internal key names
-          let mappedKey = key;
-          // Handle nutritionQuality from API (it's already nutritionQuality in our type)
-          if (key === 'nutrition' || key === 'nutritionQuality') {
-            mappedKey = 'nutritionQuality';
-          }
-          if (mappedKey in metrics) {
-            metrics[mappedKey as keyof SpiderGraphResults] += normalizedValue;
-          }
+          const metricKey = (key === 'nutrition' ? 'nutritionQuality' : key) as keyof SpiderGraphResults;
+          if (!(metricKey in metrics)) return;
+
+          const normalizedValue = normalizeValue(Number(value), metricKey);
+          metrics[metricKey] += normalizedValue;
         });
       } else if (typeof valueToUpdate === 'number') {
         // It's a number - need to map to a key based on category
-        const normalizedValue = normalizeValue(valueToUpdate);
         const key = getSpiderGraphKeyFromCategory(
           question.category,
           question.questionNumber
         );
         
         if (key && key in metrics) {
+          const normalizedValue = normalizeValue(valueToUpdate, key);
           metrics[key] += normalizedValue;
         }
       }

@@ -26,7 +26,7 @@ const METRICS = [
 
 const CustomSpiderGraph: React.FC<CustomSpiderGraphProps> = ({ data, className = '' }) => {
   const gradId = useId();
-
+console.log(data);
   // Bigger canvas so labels don’t collide with the web
   const width = 320;
   const height = 280;
