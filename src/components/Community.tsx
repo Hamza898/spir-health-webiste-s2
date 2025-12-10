@@ -1,5 +1,6 @@
 import { Users, Trophy, Target, Star } from 'lucide-react';
 import { FlowBadge } from './FlowBadge';
+import { useNavigate } from 'react-router-dom';
 
 const testimonials = [
   {
@@ -34,6 +35,8 @@ const leaderboard = [
 ];
 
 export const Community = () => {
+  const navigate = useNavigate();
+
   return (
     <section id="community" className="py-24 relative">
       <div className="absolute inset-0 bg-electric-blue/5" />
@@ -106,7 +109,10 @@ export const Community = () => {
                 ))}
               </div>
 
-              <button className="w-full mt-4 btn-ghost">
+              <button 
+                className="w-full mt-4 btn-ghost"
+                onClick={() => navigate('/quiz')}
+              >
                 View Full Leaderboard
               </button>
             </div>
@@ -234,8 +240,11 @@ export const Community = () => {
             <p className="text-muted-foreground mb-6">
               Connect with professional athletes and transform your training experience.
             </p>
-            <button className="btn-hero">
-              Join Community
+            <button 
+              className="btn-hero"
+              onClick={() => navigate('/quiz')}
+            >
+              Take Routine Quiz
             </button>
           </div>
         </div>

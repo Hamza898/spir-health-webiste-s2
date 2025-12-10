@@ -128,7 +128,7 @@ export const AppShowcase = () => {
                     whileHover={hoverScale}
                     whileTap={tapScale}
                   >
-                    Start Your Journey
+                    Take Routine Quiz
                   </motion.button>
                 </div>
               </motion.div>

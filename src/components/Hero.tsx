@@ -2,6 +2,10 @@ import { Apple, AppleIcon, LucideApple, Smartphone } from "lucide-react";
 import { SafeImage } from "@/components/ui/safe-image";
 import { motion } from "framer-motion";
 import { fadeInUp, staggerContainer, staggerItem, hoverScale, tapScale, slideInRight } from "@/lib/animations";
+
+// Easing arrays
+const easeOut = [0.16, 1, 0.3, 1] as const;
+const easeInOut = [0.4, 0, 0.2, 1] as const;
 const homeScreenImage = "/images/mobile-desktop.png";
 const glow = "/images/glow.gif";
 
@@ -108,7 +112,7 @@ export const Hero = () => {
                         className="w-auto h-auto -translate-y-1"
                       />
                       <div className="text-left flex flex-col">
-                        <div className="text-sm opacity-70">Get it on</div>
+                        <div className="text-sm opacity-70">Coming Soon to</div>
                         <div className="text-lg font-bold truncate">
                           Google Play
                         </div>
@@ -182,7 +186,7 @@ export const Hero = () => {
                     transition={{ 
                       duration: 4,
                       repeat: Infinity,
-                      ease: "easeInOut"
+                      ease: easeInOut
                     }}
                   />
                   {/* Secondary accent orb - reduced opacity */}
@@ -195,7 +199,7 @@ export const Hero = () => {
                     transition={{ 
                       duration: 5,
                       repeat: Infinity,
-                      ease: "easeInOut",
+                      ease: easeInOut,
                       delay: 1
                     }}
                   />
@@ -207,7 +211,7 @@ export const Hero = () => {
                 <motion.div 
                   className="relative z-10 transform lg:rotate-2"
                   whileHover={{ rotate: 0, scale: 1.1 }}
-                  transition={{ duration: 0.5, ease: "easeOut" }}
+                  transition={{ duration: 0.5, ease: easeOut }}
                 >
                   {/* Integrated shadow that blends with background */}
                   <div className="absolute -bottom-8 left-1/2 -translate-x-1/2 w-4/5 h-16 bg-gradient-to-r from-transparent via-primary/20 to-transparent rounded-full blur-xl" />

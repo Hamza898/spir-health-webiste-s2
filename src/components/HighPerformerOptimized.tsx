@@ -1,9 +1,14 @@
 import { Brain, Clock, Zap, Target, Calendar, Focus, ChevronLeft, ChevronRight } from 'lucide-react';
 import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 
 export const HighPerformerOptimized = () => {
+  const navigate = useNavigate();
   const [currentTestimonial, setCurrentTestimonial] = useState(0);
-
+  
+  const handleQuizClick = () => {
+    navigate('/quiz');
+  };
   const features = [
     {
       icon: Clock,
@@ -156,8 +161,11 @@ export const HighPerformerOptimized = () => {
             <p className="text-lg text-muted-foreground mb-6 font-rubik">
               Sound familiar? You're exactly who we built SPiR for.
             </p>
-            <button className="btn-hero font-rubik">
-              Start Your Journey
+            <button 
+              className="btn-hero"
+              onClick={handleQuizClick}
+            >
+              Take Routine Quiz
             </button>
           </div>
         </div>

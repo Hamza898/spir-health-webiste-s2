@@ -1,6 +1,9 @@
 import { Target, TrendingUp, Zap, CheckCircle } from "lucide-react";
+import { useNavigate } from "react-router-dom";
 
 export const ExperienceEliteTraining = () => {
+  const navigate = useNavigate();
+
   const benefits = [
     {
       icon: Target,
@@ -35,6 +38,10 @@ export const ExperienceEliteTraining = () => {
       ],
     },
   ];
+
+  const handleQuizClick = () => {
+    navigate('/quiz');
+  };
 
   return (
     <section className="py-16 bg-gradient-to-br from-muted/10 via-background to-muted/10">
@@ -147,13 +154,8 @@ export const ExperienceEliteTraining = () => {
           </div>
 
           <div className="text-center mt-12">
-            <a
-              href="https://apps.apple.com/pk/app/spir-health/id6744603816"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <button className="btn-hero">Launch Your Regimen →</button>
-            </a>
+            
+              <button className="btn-hero" onClick={handleQuizClick}>Take Routine Quiz →</button>
           </div>
         </div>
       </div>

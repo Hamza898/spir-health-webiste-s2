@@ -1,4 +1,9 @@
-import { Variants } from "framer-motion";
+import { Variants, Transition } from "framer-motion";
+
+// Easing arrays (cubic bezier)
+const easeOut = [0.16, 1, 0.3, 1] as const;
+const easeInOut = [0.4, 0, 0.2, 1] as const;
+const easeIn = [0.4, 0, 1, 1] as const;
 
 // Common animation variants
 export const fadeInUp: Variants = {
@@ -6,7 +11,7 @@ export const fadeInUp: Variants = {
   visible: { 
     opacity: 1, 
     y: 0,
-    transition: { duration: 0.5, ease: "easeOut" }
+    transition: { duration: 0.5, ease: easeOut }
   }
 };
 
@@ -14,7 +19,7 @@ export const fadeIn: Variants = {
   hidden: { opacity: 0 },
   visible: { 
     opacity: 1,
-    transition: { duration: 0.4, ease: "easeOut" }
+    transition: { duration: 0.4, ease: easeOut }
   }
 };
 
@@ -23,7 +28,7 @@ export const scaleIn: Variants = {
   visible: { 
     opacity: 1, 
     scale: 1,
-    transition: { duration: 0.4, ease: "easeOut" }
+    transition: { duration: 0.4, ease: easeOut }
   }
 };
 
@@ -32,7 +37,7 @@ export const slideInLeft: Variants = {
   visible: { 
     opacity: 1, 
     x: 0,
-    transition: { duration: 0.5, ease: "easeOut" }
+    transition: { duration: 0.5, ease: easeOut }
   }
 };
 
@@ -41,7 +46,7 @@ export const slideInRight: Variants = {
   visible: { 
     opacity: 1, 
     x: 0,
-    transition: { duration: 0.5, ease: "easeOut" }
+    transition: { duration: 0.5, ease: easeOut }
   }
 };
 
@@ -63,23 +68,23 @@ export const staggerItem: Variants = {
   visible: { 
     opacity: 1, 
     y: 0,
-    transition: { duration: 0.4, ease: "easeOut" }
+    transition: { duration: 0.4, ease: easeOut }
   }
 };
 
 // Hover animations
-export const hoverScale = {
+export const hoverScale: { scale: number; transition: Transition } = {
   scale: 1.05,
-  transition: { duration: 0.2, ease: "easeOut" }
+  transition: { duration: 0.2, ease: easeOut }
 };
 
-export const hoverLift = {
+export const hoverLift: { y: number; transition: Transition } = {
   y: -4,
-  transition: { duration: 0.2, ease: "easeOut" }
+  transition: { duration: 0.2, ease: easeOut }
 };
 
 // Tap animations
-export const tapScale = {
+export const tapScale: { scale: number; transition: Transition } = {
   scale: 0.95,
   transition: { duration: 0.1 }
 };
@@ -91,7 +96,7 @@ export const menuVariants: Variants = {
     height: 0,
     transition: {
       duration: 0.3,
-      ease: "easeInOut"
+      ease: easeInOut
     }
   },
   open: {
@@ -99,7 +104,7 @@ export const menuVariants: Variants = {
     height: "auto",
     transition: {
       duration: 0.3,
-      ease: "easeInOut",
+      ease: easeInOut,
       staggerChildren: 0.05,
       delayChildren: 0.1
     }
@@ -116,7 +121,7 @@ export const menuItemVariants: Variants = {
     x: 0,
     transition: {
       duration: 0.3,
-      ease: "easeOut"
+      ease: easeOut
     }
   }
 };
@@ -132,7 +137,7 @@ export const scrollReveal: Variants = {
     y: 0,
     transition: {
       duration: 0.6,
-      ease: "easeOut"
+      ease: easeOut
     }
   }
 };
@@ -143,12 +148,12 @@ export const pageTransition: Variants = {
   animate: { 
     opacity: 1, 
     y: 0,
-    transition: { duration: 0.4, ease: "easeOut" }
+    transition: { duration: 0.4, ease: easeOut }
   },
   exit: { 
     opacity: 0, 
     y: -20,
-    transition: { duration: 0.3, ease: "easeIn" }
+    transition: { duration: 0.3, ease: easeIn }
   }
 };
 

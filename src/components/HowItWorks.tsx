@@ -4,6 +4,9 @@ import { motion } from 'framer-motion';
 import { fadeInUp, staggerContainer, staggerItem, scrollReveal, hoverScale, tapScale } from '@/lib/animations';
 import { useScrollReveal } from '@/hooks/useScrollReveal';
 
+// Easing array
+const easeInOut = [0.4, 0, 0.2, 1] as const;
+
 const steps = [
   {
     icon: Clock,
@@ -127,7 +130,7 @@ export const HowItWorks = () => {
                     <span>Learn more about this step</span>
                     <motion.div
                       animate={{ x: [0, 4, 0] }}
-                      transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
+                      transition={{ duration: 1.5, repeat: Infinity, ease: easeInOut }}
                     >
                       <ArrowRight className="w-4 h-4 ml-2" />
                     </motion.div>

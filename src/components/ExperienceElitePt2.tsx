@@ -1,4 +1,6 @@
-import { Apple, Smartphone, Users, Zap, Target, CheckCircle } from 'lucide-react';
+import { Users, Zap, Target, CheckCircle } from 'lucide-react';
+import { motion } from 'framer-motion';
+import { hoverScale, tapScale } from '@/lib/animations';
 
 export const ExperienceElitePt2 = () => {
   const features = [
@@ -77,30 +79,46 @@ export const ExperienceElitePt2 = () => {
             
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               {/* iOS App Store Button */}
-              <a
-                href="/quiz"
-                className="group relative inline-flex items-center justify-center bg-foreground text-background hover:bg-foreground/90 px-8 py-4 rounded-2xl font-semibold text-lg transition-all duration-300 shadow-lg hover:shadow-xl hover:scale-[1.02] min-h-[64px]"
+              <motion.a
+                href=""
+                className="group relative inline-flex gap-2 items-center justify-center bg-foreground text-background hover:bg-foreground/90 px-4 py-2 rounded-2xl font-semibold text-lg shadow-lg min-h-[64px]"
                 aria-label="Start your SPiR journey with our quiz"
+                whileHover={hoverScale}
+                whileTap={tapScale}
               >
-                <Apple className="w-6 h-6 mr-3" />
+                <img
+                  src="/images/apple-icons.svg"
+                  alt="Apple icons"
+                  className="w-auto h-auto -translate-y-1"
+                />
                 <div className="text-left">
-                  <div className="text-sm opacity-90">Download on the</div>
+                  <div className="text-sm opacity-90">
+                    Download on the
+                  </div>
                   <div className="text-lg font-bold">App Store</div>
                 </div>
-              </a>
-              
+              </motion.a>
+
               {/* Google Play Store Button */}
-              <a
-                href="/quiz"
-                className="group relative inline-flex items-center justify-center border-2 border-border bg-background/50 backdrop-blur-sm text-foreground hover:bg-muted/50 px-8 py-4 rounded-2xl font-semibold text-lg transition-all duration-300 hover:scale-[1.02] min-h-[64px]"
+              <motion.a
+                href=""
+                className="group relative gap-2 min-h-full inline-flex items-center justify-center border-2 border-border bg-background/50 backdrop-blur-sm text-foreground hover:bg-muted/50 px-4 py-4 rounded-2xl font-semibold text-lg"
                 aria-label="Start your SPiR journey with our quiz"
+                whileHover={hoverScale}
+                whileTap={tapScale}
               >
-                <Smartphone className="w-6 h-6 mr-3" />
-                <div className="text-left">
-                  <div className="text-sm opacity-70">Get it on</div>
-                  <div className="text-lg font-bold">Google Play</div>
+                <img
+                  src="/images/google-play-icon.png"
+                  alt="Apple icons"
+                  className="w-auto h-auto -translate-y-1"
+                />
+                <div className="text-left flex flex-col">
+                  <div className="text-sm opacity-70">Coming Soon to</div>
+                  <div className="text-lg font-bold truncate">
+                    Google Play
+                  </div>
                 </div>
-              </a>
+              </motion.a>
             </div>
           </div>
         </div>
